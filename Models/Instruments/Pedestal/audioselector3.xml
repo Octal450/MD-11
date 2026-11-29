@@ -471,7 +471,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/vhf1-on</property>
+				<property>instrumentation/acp/vhf1-on</property>
 			</binding>
 		</action>
 		<action>
@@ -500,7 +500,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Vhf1.knob</object-name>
-		<property>instrumentation/acp/vhf1-vol</property>
+		<property>controls/cockpit/acp/vhf1-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -519,7 +519,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Vhf1.knob</object-name>
-		<property>controls/cockpit/acp[0]/vhf1-on</property>
+		<property>controls/cockpit/acp/vhf1-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -535,7 +535,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/vhf2-on</property>
+				<property>instrumentation/acp/vhf2-on</property>
 			</binding>
 		</action>
 		<action>
@@ -564,7 +564,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Vhf2.knob</object-name>
-		<property>instrumentation/acp/vhf2-vol</property>
+		<property>controls/cockpit/acp/vhf2-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -583,7 +583,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Vhf2.knob</object-name>
-		<property>controls/cockpit/acp[0]/vhf2-on</property>
+		<property>controls/cockpit/acp/vhf2-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -599,7 +599,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/vhf3-on</property>
+				<property>instrumentation/acp/vhf3-on</property>
 			</binding>
 		</action>
 		<action>
@@ -628,7 +628,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Vhf3.knob</object-name>
-		<property>instrumentation/acp/vhf3-vol</property>
+		<property>controls/cockpit/acp/vhf3-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -647,7 +647,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Vhf3.knob</object-name>
-		<property>controls/cockpit/acp[0]/vhf3-on</property>
+		<property>controls/cockpit/acp/vhf3-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -717,7 +717,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/int-on</property>
+				<property>instrumentation/acp/int-on</property>
 			</binding>
 		</action>
 		<action>
@@ -746,7 +746,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Int.knob</object-name>
-		<property>instrumentation/acp/int-vol</property>
+		<property>controls/cockpit/acp/int-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -765,7 +765,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Int.knob</object-name>
-		<property>controls/cockpit/acp[0]/int-on</property>
+		<property>controls/cockpit/acp/int-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -781,7 +781,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/cab-on</property>
+				<property>instrumentation/acp/cab-on</property>
 			</binding>
 		</action>
 		<action>
@@ -810,7 +810,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Cab.knob</object-name>
-		<property>instrumentation/acp/cab-vol</property>
+		<property>controls/cockpit/acp/cab-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -829,7 +829,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Cab.knob</object-name>
-		<property>controls/cockpit/acp[0]/cab-on</property>
+		<property>controls/cockpit/acp/cab-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -845,7 +845,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/pa-on</property>
+				<property>instrumentation/acp/pa-on</property>
 			</binding>
 		</action>
 		<action>
@@ -874,7 +874,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Pa.knob</object-name>
-		<property>instrumentation/acp/pa-vol</property>
+		<property>controls/cockpit/acp/pa-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -893,7 +893,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Pa.knob</object-name>
-		<property>controls/cockpit/acp[0]/pa-on</property>
+		<property>controls/cockpit/acp/pa-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -909,7 +909,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/vor1-on</property>
+				<property>instrumentation/acp/vor1-on</property>
 			</binding>
 		</action>
 		<action>
@@ -938,7 +938,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Vor1.knob</object-name>
-		<property>instrumentation/acp/vor1-vol</property>
+		<property>controls/cockpit/acp/vor1-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -957,7 +957,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Vor1.knob</object-name>
-		<property>controls/cockpit/acp[0]/vor1-on</property>
+		<property>controls/cockpit/acp/vor1-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -973,7 +973,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/vor2-on</property>
+				<property>instrumentation/acp/vor2-on</property>
 			</binding>
 		</action>
 		<action>
@@ -1002,7 +1002,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Vor2.knob</object-name>
-		<property>instrumentation/acp/vor2-vol</property>
+		<property>controls/cockpit/acp/vor2-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -1021,7 +1021,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Vor2.knob</object-name>
-		<property>controls/cockpit/acp[0]/vor2-on</property>
+		<property>controls/cockpit/acp/vor2-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -1037,7 +1037,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/ils1-on</property>
+				<property>instrumentation/acp/ils1-on</property>
 			</binding>
 		</action>
 		<action>
@@ -1066,7 +1066,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Ils1.knob</object-name>
-		<property>instrumentation/acp/ils1-vol</property>
+		<property>controls/cockpit/acp/ils1-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -1085,7 +1085,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Ils1.knob</object-name>
-		<property>controls/cockpit/acp[0]/ils1-on</property>
+		<property>controls/cockpit/acp/ils1-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -1101,7 +1101,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/ils2-on</property>
+				<property>instrumentation/acp/ils2-on</property>
 			</binding>
 		</action>
 		<action>
@@ -1130,7 +1130,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Ils2.knob</object-name>
-		<property>instrumentation/acp/ils2-vol</property>
+		<property>controls/cockpit/acp/ils2-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -1149,7 +1149,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Ils2.knob</object-name>
-		<property>controls/cockpit/acp[0]/ils2-on</property>
+		<property>controls/cockpit/acp/ils2-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -1165,7 +1165,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/adf1-on</property>
+				<property>instrumentation/acp/adf1-on</property>
 			</binding>
 		</action>
 		<action>
@@ -1194,7 +1194,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Adf1.knob</object-name>
-		<property>instrumentation/acp/adf1-vol</property>
+		<property>controls/cockpit/acp/adf1-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -1213,7 +1213,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Adf1.knob</object-name>
-		<property>controls/cockpit/acp[0]/adf1-on</property>
+		<property>controls/cockpit/acp/adf1-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -1229,7 +1229,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/adf2-on</property>
+				<property>instrumentation/acp/adf2-on</property>
 			</binding>
 		</action>
 		<action>
@@ -1258,7 +1258,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Adf2.knob</object-name>
-		<property>instrumentation/acp/adf2-vol</property>
+		<property>controls/cockpit/acp/adf2-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -1277,7 +1277,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Adf2.knob</object-name>
-		<property>controls/cockpit/acp[0]/adf2-on</property>
+		<property>controls/cockpit/acp/adf2-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
@@ -1293,7 +1293,7 @@
 			<button>0</button>
 			<binding>
 				<command>property-toggle</command>
-				<property>instrumentation/acp[0]/mkr-on</property>
+				<property>instrumentation/acp/mkr-on</property>
 			</binding>
 		</action>
 		<action>
@@ -1322,7 +1322,7 @@
 	<animation>
 		<type>rotate</type>
 		<object-name>Mkr.knob</object-name>
-		<property>instrumentation/acp/mkr-vol</property>
+		<property>controls/cockpit/acp/mkr-vol</property>
 		<interpolation>
 			<entry><ind>0</ind><dep> 145</dep></entry>
 			<entry><ind>1</ind><dep>-145</dep></entry>
@@ -1341,7 +1341,7 @@
 	<animation>
 		<type>translate</type>
 		<object-name>Mkr.knob</object-name>
-		<property>controls/cockpit/acp[0]/mkr-on</property>
+		<property>controls/cockpit/acp/mkr-on</property>
 		<factor>0.005</factor>
 		<axis>
 			<x>0</x>
