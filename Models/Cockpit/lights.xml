@@ -282,9 +282,8 @@
 			<property>systems/lighting/main-flood</property>
 		</dim-factor>
 	</light>
-	
 	<light>
-		<name>main-flood-light-7</name>
+		<name>main-flood-light-5</name>
 		<type>spot</type>
 		<debug-color>
 			<r>1</r>
@@ -294,7 +293,7 @@
 		</debug-color>
 		<position>
 			<x-m>-27.4</x-m>
-			<y-m>0.55</y-m>
+			<y-m>0.14</y-m>
 			<z-m>7.1</z-m>
 		</position>
 		<direction>
@@ -382,7 +381,7 @@
 		</dim-factor>
 	</light>
 	<light>
-		<name>main-flood-light-5</name>
+		<name>main-flood-light-7</name>
 		<type>spot</type>
 		<debug-color>
 			<r>1</r>
@@ -392,7 +391,7 @@
 		</debug-color>
 		<position>
 			<x-m>-27.4</x-m>
-			<y-m>0.14</y-m>
+			<y-m>0.55</y-m>
 			<z-m>7.1</z-m>
 		</position>
 		<direction>
