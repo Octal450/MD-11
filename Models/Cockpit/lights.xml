@@ -91,7 +91,7 @@
 			<property>systems/lighting/overhead-flood</property>
 		</dim-factor>
 	</light>
-
+	
 	<light>
 		<name>main-flood-light-1</name>
 		<type>spot</type>
@@ -138,12 +138,6 @@
 	<light>
 		<name>main-flood-light-2</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.4</x-m>
 			<y-m>-0.36</y-m>
@@ -187,12 +181,6 @@
 	<light>
 		<name>main-flood-light-3</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.4</x-m>
 			<y-m>-0.14</y-m>
@@ -233,16 +221,9 @@
 			<property>systems/lighting/main-flood</property>
 		</dim-factor>
 	</light>
-
 	<light>
 		<name>main-flood-light-4</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.5</x-m>
 			<y-m>0</y-m>
@@ -283,19 +264,12 @@
 			<property>systems/lighting/main-flood</property>
 		</dim-factor>
 	</light>
-
 	<light>
-		<name>main-flood-light-7</name>
+		<name>main-flood-light-5</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.4</x-m>
-			<y-m>0.55</y-m>
+			<y-m>0.14</y-m>
 			<z-m>7.1</z-m>
 		</position>
 		<direction>
@@ -336,12 +310,6 @@
 	<light>
 		<name>main-flood-light-6</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.4</x-m>
 			<y-m>0.36</y-m>
@@ -383,17 +351,11 @@
 		</dim-factor>
 	</light>
 	<light>
-		<name>main-flood-light-5</name>
+		<name>main-flood-light-7</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.4</x-m>
-			<y-m>0.14</y-m>
+			<y-m>0.55</y-m>
 			<z-m>7.1</z-m>
 		</position>
 		<direction>
@@ -431,16 +393,10 @@
 			<property>systems/lighting/main-flood</property>
 		</dim-factor>
 	</light>
-
+	
 	<light>
 		<name>main-flood-light-pedestal</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-26.2</x-m>
 			<y-m>0</y-m>
@@ -481,16 +437,10 @@
 			<property>systems/lighting/main-flood</property>
 		</dim-factor>
 	</light>
-
+	
 	<light>
 		<name>fcp-flood-light-1</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.35</x-m>
 			<y-m>-0.25</y-m>
@@ -534,12 +484,6 @@
 	<light>
 		<name>fcp-flood-light-2</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.35</x-m>
 			<y-m>-0.125</y-m>
@@ -583,12 +527,6 @@
 	<light>
 		<name>fcp-flood-light-3</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.35</x-m>
 			<y-m>0</y-m>
@@ -632,12 +570,6 @@
 	<light>
 		<name>fcp-flood-light-4</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.35</x-m>
 			<y-m>0.125</y-m>
@@ -681,12 +613,6 @@
 	<light>
 		<name>fcp-flood-light-5</name>
 		<type>spot</type>
-		<debug-color>
-			<r>1</r>
-			<g>0</g>
-			<b>0</b>
-			<a>1</a>
-		</debug-color>
 		<position>
 			<x-m>-27.35</x-m>
 			<y-m>0.25</y-m>
@@ -727,7 +653,7 @@
 			<property>systems/lighting/fcp-flood</property>
 		</dim-factor>
 	</light>
-
+	
 	<animation>
 		<type>select</type>
 		<object-name>fcp-flood-light-1</object-name>
