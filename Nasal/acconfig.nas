@@ -426,6 +426,8 @@ var PANEL = {
 					pts.Controls.Lighting.landingLightR.setValue(0.5);
 				}
 				
+				if (inAir) pts.Controls.Lighting.strobeLights.setBoolValue(1);
+				
 				settimer(func() { # Give things a moment to settle
 					if (!me.stop) {
 						fgcommand("dialog-close", props.Node.new({"dialog-name": "acconfig-psload"}));
