@@ -715,7 +715,7 @@
 		</fcc>
 		<flight n="0">
 			<dial-a-flap type="double">15</dial-a-flap> <!-- Rounded in md-11-fcc.xml -->
-			<elevator-trim type="double">-0.194</elevator-trim> <!-- About 3.0ANU -->
+			<elevator-trim type="double">-0.194</elevator-trim> <!-- About 3ANU -->
 			<elevator-trim-lever type="int">0</elevator-trim-lever>
 			<slat-stow type="bool">0</slat-stow>
 			<speedbrake-arm type="bool">0</speedbrake-arm>
