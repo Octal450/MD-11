@@ -16,6 +16,7 @@ var SYSTEM = {
 		reason: props.globals.initNode("/systems/acconfig/error-reason", "", "STRING"),
 	},
 	fgfs: split(".", getprop("/sim/version/flightgear")),
+	inAir: 0,
 	newRevision: props.globals.initNode("/systems/acconfig/new-revision", 0, "INT"),
 	revision: props.globals.initNode("/systems/acconfig/revision", 0, "INT"),
 	revisionTemp: 0,
@@ -35,6 +36,7 @@ var SYSTEM = {
 	},
 	fdmInit: func() {
 		me.revisionTemp = me.revision.getValue();
+		me.inAir = !pts.Gear.wow[0].getBoolValue() and !pts.Gear.wow[1].getBoolValue() and !pts.Gear.wow[2].getBoolValue();
 		
 		if (!CONFIG.noUpdateCheck) {
 			if (me.newRevision.getValue() > me.revisionTemp) {
@@ -62,7 +64,7 @@ var SYSTEM = {
 				if (OPTIONS.savedRevision.getValue() < me.revisionTemp) {
 					fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-updated"}));
 				} else if (OPTIONS.openOnLaunch.getBoolValue()) {
-					fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-main"}));
+					if (!me.inAir) fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-main"}));
 				}
 				
 				# Only do on successful init
@@ -73,7 +75,7 @@ var SYSTEM = {
 		} else { # No Update Checks
 			if (!me.Error.active.getBoolValue()) {
 				if (OPTIONS.openOnLaunch.getBoolValue()) {
-					fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-main"}));
+					if (!me.inAir) fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-main"}));
 				}
 				
 				# Only do on successful init
@@ -81,6 +83,11 @@ var SYSTEM = {
 				OPTIONS.savedRevision.setValue(me.revisionTemp);
 				OPTIONS.write();
 			}
+		}
+		
+		if (me.inAir) {
+			print("System: In air start detected!");
+			PANEL.afterStart(0, 1);
 		}
 	},
 	errorCheck: func() {
@@ -249,7 +256,7 @@ var PANEL = {
 			SYSTEM.autoConfigRunning.setBoolValue(0);
 		}, 2);
 	},
-	panelBase: func(t, s = 0) {
+	panelBase: func(t, s = 0, inAir = 0) {
 		if (s != 1) {
 			me.stop = 0;
 		}
@@ -271,7 +278,15 @@ var PANEL = {
 			pts.Controls.Flight.flaps.setValue(0);
 			pts.Controls.Flight.speedbrakeArm.setBoolValue(0);
 		}
-		systems.GEAR.Controls.lever.setValue(3);
+		
+		if (inAir) {
+			systems.ENGINES.Controls.throttle[0].setValue(0.5);
+			systems.ENGINES.Controls.throttle[1].setValue(0.5);
+			systems.ENGINES.Controls.throttle[2].setValue(0.5);
+			systems.GEAR.Controls.lever.setValue(0);
+		} else {
+			systems.GEAR.Controls.lever.setValue(3);
+		}
 	},
 	coldDark: func(reinit = 0) {
 		me.panelBase(0);
@@ -343,8 +358,8 @@ var PANEL = {
 			}
 		});
 	},
-	afterStart: func(t) {
-		me.panelBase(t);
+	afterStart: func(t, inAir = 0) {
+		me.panelBase(t, 0, inAir);
 		systems.DUController.resetCounters();
 		
 		pts.Services.Chocks.enable.setBoolValue(0);
@@ -415,7 +430,7 @@ var PANEL = {
 					if (!me.stop) {
 						fgcommand("dialog-close", props.Node.new({"dialog-name": "acconfig-psload"}));
 						spinningT.stop();
-						fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-psloaded"}));
+						if (!inAir) fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-psloaded"}));
 						SYSTEM.autoConfigRunning.setBoolValue(0);
 						me.stop = 1;
 					}
@@ -430,6 +445,11 @@ SYSTEM.simInit();
 
 setlistener("/sim/signals/reinit", func(s) {
 	if (!s.getBoolValue() and core.initDone) {
-		PANEL.coldDark(1);
+		if (!pts.Gear.wow[0].getBoolValue() and !pts.Gear.wow[1].getBoolValue() and !pts.Gear.wow[2].getBoolValue()) {
+			print("System: In air start detected!");
+			PANEL.afterStart(0, 1);
+		} else {
+			PANEL.coldDark(1);
+		}
 	}
 });

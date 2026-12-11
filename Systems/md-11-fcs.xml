@@ -1159,9 +1159,8 @@
 		
 		<switch name="/systems/gear/unit[0]/rate-incr">
 			<default value="0"/>
-			<test logic="AND" value="1000">
+			<test value="1000">
 				/systems/acconfig/autoconfig-running eq 1
-				position/wow eq 1
 			</test>
 			<test value="0">
 				/systems/failures/gear/nose-actuator eq 1
@@ -1177,9 +1176,8 @@
 		
 		<switch name="/systems/gear/unit[0]/rate-decr">
 			<default value="0"/>
-			<test logic="AND" value="1000">
+			<test value="1000">
 				/systems/acconfig/autoconfig-running eq 1
-				position/wow eq 1
 			</test>
 			<test value="0">
 				/systems/failures/gear/nose-actuator eq 1
@@ -1202,9 +1200,8 @@
 		
 		<switch name="/systems/gear/unit[1]/rate-incr">
 			<default value="0"/>
-			<test logic="AND" value="1000">
+			<test value="1000">
 				/systems/acconfig/autoconfig-running eq 1
-				position/wow eq 1
 			</test>
 			<test value="0">
 				/systems/failures/gear/left-actuator eq 1
@@ -1220,9 +1217,8 @@
 		
 		<switch name="/systems/gear/unit[1]/rate-decr">
 			<default value="0"/>
-			<test logic="AND" value="1000">
+			<test value="1000">
 				/systems/acconfig/autoconfig-running eq 1
-				position/wow eq 1
 			</test>
 			<test value="0">
 				/systems/failures/gear/left-actuator eq 1
@@ -1271,9 +1267,8 @@
 		
 		<switch name="/systems/gear/unit[2]/rate-incr">
 			<default value="0"/>
-			<test logic="AND" value="1000">
+			<test value="1000">
 				/systems/acconfig/autoconfig-running eq 1
-				position/wow eq 1
 			</test>
 			<test value="0">
 				/systems/failures/gear/right-actuator eq 1
@@ -1289,9 +1284,8 @@
 		
 		<switch name="/systems/gear/unit[2]/rate-decr">
 			<default value="0"/>
-			<test logic="AND" value="1000">
+			<test value="1000">
 				/systems/acconfig/autoconfig-running eq 1
-				position/wow eq 1
 			</test>
 			<test value="0">
 				/systems/failures/gear/right-actuator eq 1
@@ -1340,9 +1334,8 @@
 		
 		<switch name="/systems/gear/unit[3]/rate-incr">
 			<default value="0"/>
-			<test logic="AND" value="1000">
+			<test value="1000">
 				/systems/acconfig/autoconfig-running eq 1
-				position/wow eq 1
 			</test>
 			<test value="0">
 				/systems/failures/gear/center-actuator eq 1
@@ -1358,9 +1351,8 @@
 		
 		<switch name="/systems/gear/unit[3]/rate-decr">
 			<default value="0"/>
-			<test logic="AND" value="1000">
+			<test value="1000">
 				/systems/acconfig/autoconfig-running eq 1
-				position/wow eq 1
 			</test>
 			<test value="0">
 				/systems/failures/gear/center-actuator eq 1
