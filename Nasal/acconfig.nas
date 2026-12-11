@@ -61,9 +61,7 @@ var SYSTEM = {
 			if (me.Error.outOfDate) {
 				fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-update"}));
 			} else if (!me.Error.active.getBoolValue()) {
-				if (OPTIONS.savedRevision.getValue() < me.revisionTemp) {
-					fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-updated"}));
-				} else if (OPTIONS.openOnLaunch.getBoolValue()) {
+				if (OPTIONS.openOnLaunch.getBoolValue()) {
 					if (!me.inAir) fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-main"}));
 				}
 				
@@ -86,8 +84,10 @@ var SYSTEM = {
 		}
 		
 		if (me.inAir) {
-			print("System: In air start detected!");
-			PANEL.afterStart(0, 1);
+			if (!me.Error.active.getBoolValue()) {
+				print("System: In air start detected!");
+				PANEL.afterStart(0, 1);
+			}
 		}
 	},
 	errorCheck: func() {
@@ -444,7 +444,7 @@ var spinningT = maketimer(0.05, SYSTEM, SYSTEM.spinning);
 SYSTEM.simInit();
 
 setlistener("/sim/signals/reinit", func(s) {
-	if (!s.getBoolValue() and core.initDone) {
+	if (!s.getBoolValue() and core.initDone and !SYSTEM.Error.active.getBoolValue()) {
 		if (!pts.Gear.wow[0].getBoolValue() and !pts.Gear.wow[1].getBoolValue() and !pts.Gear.wow[2].getBoolValue()) {
 			print("System: In air start detected!");
 			PANEL.afterStart(0, 1);
