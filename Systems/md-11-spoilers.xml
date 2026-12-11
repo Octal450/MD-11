@@ -274,7 +274,7 @@
 			<test value="30">
 				/systems/fcs/spoilers/lever-cmd eq 3
 			</test>
-			<test value="60">
+			<test value="75">
 				/systems/fcs/spoilers/lever-cmd eq 4
 			</test>
 			<output>/systems/abs/spoilers-cmd-deg</output>
@@ -359,7 +359,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-2-psi ge 2200
 			</test>
 		</switch>
@@ -402,7 +402,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-1-psi ge 2200
 			</test>
 		</switch>
@@ -445,7 +445,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-3-psi ge 2200
 			</test>
 		</switch>
@@ -488,7 +488,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-1-psi ge 2200
 			</test>
 		</switch>
@@ -531,7 +531,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-2-psi ge 2200
 			</test>
 		</switch>
@@ -574,7 +574,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-2-psi ge 2200
 			</test>
 		</switch>
@@ -617,7 +617,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-1-psi ge 2200
 			</test>
 		</switch>
@@ -660,7 +660,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-3-psi ge 2200
 			</test>
 		</switch>
@@ -703,7 +703,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-1-psi ge 2200
 			</test>
 		</switch>
@@ -746,7 +746,7 @@
 			<test value="100">
 				/systems/acconfig/autoconfig-running eq 1
 			</test>
-			<test value="40">
+			<test value="75">
 				/systems/hydraulics/sys-2-psi ge 2200
 			</test>
 		</switch>
