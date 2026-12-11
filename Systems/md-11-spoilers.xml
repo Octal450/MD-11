@@ -274,7 +274,7 @@
 			<test value="30">
 				/systems/fcs/spoilers/lever-cmd eq 3
 			</test>
-			<test value="75">
+			<test value="60">
 				/systems/fcs/spoilers/lever-cmd eq 4
 			</test>
 			<output>/systems/abs/spoilers-cmd-deg</output>
