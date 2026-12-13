@@ -158,7 +158,7 @@
 				<command>nasal</command>
 				<script>
 					if (!acconfig.SYSTEM.Error.active.getBoolValue()) {
-						if (acconfig.OPTIONS.openOnLaunch.getBoolValue()) {
+						if (acconfig.OPTIONS.openOnLaunch.getBoolValue() and !acconfig.SYSTEM.inAir) {
 							fgcommand("dialog-show", props.Node.new({"dialog-name": "acconfig-main"}));
  						}
 					} else {

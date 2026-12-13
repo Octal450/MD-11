@@ -32,7 +32,6 @@ var setupFailures = func() {
 		FailureMgr.set_trigger(failId, compat_failure_modes.MtbfTrigger.new(0));
 	}
 	
-	
 	# Now add the IS failure nodes to FailureMgr
 	var actuator = nil;
 	foreach(var system; props.globals.getNode("/systems/failures").getChildren()) {
