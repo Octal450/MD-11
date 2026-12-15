@@ -172,7 +172,7 @@
 				</test>
 			</test>
 			<test logic="AND" value="1">
-				/controls/lighting/landing-light-n eq 1.0
+				/controls/lighting/landing-light-n eq 1
 				/systems/gear/cmd eq 1
 				/gear/gear[0]/position-norm ge 0.99
 				<test logic="OR">
@@ -184,6 +184,33 @@
 		
 		<lag_filter name="/systems/exterior-lights/nose-landing-light">
 			<input>/systems/exterior-lights/nose-landing-light-cmd</input>
+			<c1>7.5</c1>
+		</lag_filter>
+		
+		<switch name="/systems/exterior-lights/nose-landing-light-sprite-cmd">
+			<default value="0"/>
+			<test logic="AND" value="0.95"> <!-- Point sprite needs a higher number than the beam -->
+				/controls/lighting/landing-light-n ge 0.5
+				/systems/gear/cmd eq 1
+				/gear/gear[0]/position-norm ge 0.99
+				<test logic="OR">
+					/systems/electrical/bus/l-emer-ac ge 112
+					/systems/electrical/bus/r-emer-ac ge 112
+				</test>
+			</test>
+			<test logic="AND" value="1">
+				/controls/lighting/landing-light-n eq 1
+				/systems/gear/cmd eq 1
+				/gear/gear[0]/position-norm ge 0.99
+				<test logic="OR">
+					/systems/electrical/bus/l-emer-ac ge 112
+					/systems/electrical/bus/r-emer-ac ge 112
+				</test>
+			</test>
+		</switch>
+		
+		<lag_filter name="/systems/exterior-lights/nose-landing-light-sprite">
+			<input>/systems/exterior-lights/nose-landing-light-sprite-cmd</input>
 			<c1>7.5</c1>
 		</lag_filter>
 		
