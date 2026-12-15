@@ -10,12 +10,12 @@
 			<type>white</type>
 		</texture>
 		
-		<light_color_base_r type="float">0.46</light_color_base_r>
-		<light_color_base_g type="float">0.46</light_color_base_g>
-		<light_color_base_b type="float">0.63</light_color_base_b>
-		<light_color_center_r type="float">1</light_color_center_r> <!-- aviation white converted from 6500 K temp -->
-		<light_color_center_g type="float">0.9765</light_color_center_g>
-		<light_color_center_b type="float">0.9922</light_color_center_b>
+		<light_color_base_r type="float">0.5</light_color_base_r>
+		<light_color_base_g type="float">0.45</light_color_base_g>
+		<light_color_base_b type="float">0.4</light_color_base_b>
+		<light_color_center_r type="float">1</light_color_center_r>
+		<light_color_center_g type="float">0.9</light_color_center_g>
+		<light_color_center_b type="float">0.8</light_color_center_b>
 		<intensity_scale type="float"><use>/systems/exterior-lights/left-landing-light</use></intensity_scale>
 		<pointing_x type="float">1</pointing_x>
 		<pointing_y type="float">0</pointing_y>
