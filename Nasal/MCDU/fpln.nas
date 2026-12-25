@@ -200,6 +200,8 @@ var Fpln = {
 					if (me.Value.page) {
 						me.Display["C" ~ (i + 1)] = "";
 						me.Display["R" ~ (i + 1)] = "-- ---g/---";
+						me.Display.CFont[i] = FONT.large;
+						me.Display.RFont[i] = FONT.large;
 					} else {
 						if (fms.Internal.phase == 0) {
 							if (me.Value.wpIndex == 0) { # FROM only
@@ -207,16 +209,20 @@ var Fpln = {
 								me.Display.CFont[i] = FONT.large;
 							} else {
 								me.Display["C" ~ (i + 1)] = "----";
-								me.Display.CFont[i] = FONT.small;
+								me.Display.CFont[i] = FONT.large;
 							}
 						} else {
 							me.Display["C" ~ (i + 1)] = "----";
-							me.Display.CFont[i] = FONT.small;
+							me.Display.CFont[i] = FONT.large;
 						}
 						
 						if (me.Value.list[i].wp.speed_cstr_type == nil) {
 							me.Display["R" ~ (i + 1) ~ "B"] = "---/";
-							me.Display.RBFont[i] = FONT.small;
+							me.Display.RBFont[i] = FONT.large;
+						} else if (i > 0 and me.Value.wpIndex > 0 and me.Value.list[i - 1].wp.speed_cstr_type != nil and
+						me.Value.list[i].wp.speed_cstr == me.Value.list[i - 1].wp.speed_cstr and me.Value.list[i].wp.speed_cstr_type == me.Value.list[i - 1].wp.speed_cstr_type) {
+							me.Display["R" ~ (i + 1) ~ "B"] = "\" /";
+							me.Display.RBFont[i] = FONT.large;
 						} else {
 							me.Display["R" ~ (i + 1) ~ "B"] = sprintf("%d", me.Value.list[i].wp.speed_cstr) ~ "/";
 							if (me.Value.list[i].wp.speed_cstr_type == "computed" or me.Value.list[i].wp.speed_cstr_type == "computed-mach") {
@@ -228,7 +234,11 @@ var Fpln = {
 						
 						if (me.Value.list[i].wp.alt_cstr_type == nil) {
 							me.Display["R" ~ (i + 1)] = "-----";
-							me.Display.RFont[i] = FONT.small;
+							me.Display.RFont[i] = FONT.large;
+						} else if (i > 0 and me.Value.wpIndex > 0 and me.Value.list[i - 1].wp.alt_cstr_type != nil and
+						me.Value.list[i].wp.alt_cstr == me.Value.list[i - 1].wp.alt_cstr and me.Value.list[i].wp.alt_cstr_type == me.Value.list[i - 1].wp.alt_cstr_type) {
+							me.Display["R" ~ (i + 1)] = "\"  ";
+							me.Display.RFont[i] = FONT.large;
 						} else {
 							# Temporary, until sufficient logic exists to determine which waypoints are climb and descent
 							if (fms.Internal.phase < 3 and me.Value.list[i].wp.alt_cstr >= fms.flightData.climbTransAlt) { # Climb FL
@@ -540,16 +550,20 @@ var DirIntc = {
 							me.Display.CFont[i] = FONT.large;
 						} else {
 							me.Display["C" ~ (i + 1)] = "----";
-							me.Display.CFont[i] = FONT.small;
+							me.Display.CFont[i] = FONT.large;
 						}
 					} else {
 						me.Display["C" ~ (i + 1)] = "----";
-						me.Display.CFont[i] = FONT.small;
+						me.Display.CFont[i] = FONT.large;
 					}
 					
 					if (me.Value.list[i].wp.speed_cstr_type == nil) {
 						me.Display["R" ~ (i + 1) ~ "B"] = "---/";
-						me.Display.RBFont[i] = FONT.small;
+						me.Display.RBFont[i] = FONT.large;
+					} else if (i > 1 and me.Value.wpIndex > 0 and me.Value.list[i - 1].wp.speed_cstr_type != nil and
+					me.Value.list[i].wp.speed_cstr == me.Value.list[i - 1].wp.speed_cstr and me.Value.list[i].wp.speed_cstr_type == me.Value.list[i - 1].wp.speed_cstr_type) {
+						me.Display["R" ~ (i + 1) ~ "B"] = "\" /";
+						me.Display.RBFont[i] = FONT.large;
 					} else {
 						me.Display["R" ~ (i + 1) ~ "B"] = sprintf("%d", me.Value.list[i].wp.speed_cstr) ~ "/";
 						if (me.Value.list[i].wp.speed_cstr_type == "computed" or me.Value.list[i].wp.speed_cstr_type == "computed-mach") {
@@ -561,7 +575,11 @@ var DirIntc = {
 					
 					if (me.Value.list[i].wp.alt_cstr_type == nil) {
 						me.Display["R" ~ (i + 1)] = "-----";
-						me.Display.RFont[i] = FONT.small;
+						me.Display.RFont[i] = FONT.large;
+					} else if (i > 1 and me.Value.wpIndex > 0 and me.Value.list[i - 1].wp.alt_cstr_type != nil and
+					me.Value.list[i].wp.alt_cstr == me.Value.list[i - 1].wp.alt_cstr and me.Value.list[i].wp.alt_cstr_type == me.Value.list[i - 1].wp.alt_cstr_type) {
+						me.Display["R" ~ (i + 1)] = "\"  ";
+						me.Display.RFont[i] = FONT.large;
 					} else {
 						# Temporary, until sufficient logic exists to determine which waypoints are climb and descent
 						if (fms.Internal.phase < 3 and me.Value.list[i].wp.alt_cstr >= fms.flightData.climbTransAlt) { # Climb FL
