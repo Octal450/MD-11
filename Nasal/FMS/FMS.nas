@@ -49,11 +49,7 @@ var Value = { # Local store of commonly accessed values
 var CORE = {
 	init: func(t = 0) {
 		EditFlightData.reset();
-		if (t == 1) {
-			FPController.reset();
-		} else {
-			FPController.init();
-		}
+		FPController.init();
 		NavController.init();
 		me.resetPhase();
 		Internal.request[0] = 1;

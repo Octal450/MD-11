@@ -37,14 +37,12 @@ var FPController = {
 		me.clearPlan(1);
 		me.clearPlan(2);
 		me.clearPlan(3);
+		me.insertPpos(0, 0, 1);
+		me.insertDiscontinuity(0, 1, 1, 1);
 		me.plan[0].activate();
 		me.activatePlan();
-		me.insertPpos(0, 0, 1);
-		me.insertDiscontinuity(0, 0, 1); # Calls planChanged
+		me.planChanged(0);
 		me.ready = 1;
-	},
-	reset: func() {
-		me.init();
 	},
 	loop: func() {
 		RouteManager.activeTemp = RouteManager.active.getBoolValue();
@@ -99,7 +97,7 @@ var FPController = {
 			}
 		}
 		
-		if (n == 0) me.plan[0].activate(); # Has to be re-set as active because it's a "new" plan
+		if (n == 0) me.plan[0].activate(); # Has to be re-activated because it's a "new" plan
 		if (!noPlanChanged) me.planChanged(n);
 	},
 	createTemporary: func(mcduId, n, noPlanChanged = 0) { # No temporary alternate
@@ -364,7 +362,7 @@ var FPController = {
 		if (!noPlanChanged) me.planChanged(n);
 	},
 	setActiveWp: func() {
-		if (me.ready and !me.inhibitSetActiveWp) {
+		if (!me.inhibitSetActiveWp) {
 			if (me.size[0] >= 3) { # Case where there are at least 3 WPs
 				me.gotWp[0] = me.plan[0].getWP(0);
 				me.gotWp[1] = me.plan[0].getWP(1);

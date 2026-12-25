@@ -207,10 +207,6 @@ var EditFlightData = {
 		}
 	},
 	reset: func() {
-		# Clear flight plans
-		FPController.reset();
-		
-		# Clear flight data
 		flightData.reset();
 		me.writeOut();
 	},
