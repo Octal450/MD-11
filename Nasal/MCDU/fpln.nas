@@ -563,7 +563,15 @@ var DirIntc = {
 						me.Display["R" ~ (i + 1)] = "-----";
 						me.Display.RFont[i] = FONT.small;
 					} else {
-						me.Display["R" ~ (i + 1)] = sprintf("%d", me.Value.list[i].wp.alt_cstr);
+						# Temporary, until sufficient logic exists to determine which waypoints are climb and descent
+						if (fms.Internal.phase < 3 and me.Value.list[i].wp.alt_cstr >= fms.flightData.climbTransAlt) { # Climb FL
+							me.Display["R" ~ (i + 1)] = "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
+						} else if (fms.Internal.phase >= 3 and me.Value.list[i].wp.alt_cstr >= fms.flightData.descentTransAlt) { # Descent FL
+							me.Display["R" ~ (i + 1)] = "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
+						} else { # Altitude
+							me.Display["R" ~ (i + 1)] = sprintf("%d", me.Value.list[i].wp.alt_cstr);
+						}
+						
 						if (me.Value.list[i].wp.alt_cstr_type == "computed") {
 							me.Display.RFont[i] = FONT.small;
 						} else {
