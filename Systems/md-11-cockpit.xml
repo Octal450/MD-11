@@ -47,6 +47,11 @@
 			<c1>5</c1>
 		</lag_filter>
 		
+		<lag_filter name="/controls/cockpit/capt-floor">
+			<input>/controls/lighting/capt-floor</input>
+			<c1>20</c1>
+		</lag_filter>
+		
 		<lag_filter name="/controls/cockpit/compass">
 			<input>/controls/cockpit/compass-cmd</input>
 			<c1>10</c1>
@@ -94,6 +99,11 @@
 		
 		<lag_filter name="/controls/cockpit/fcp/qfe">
 			<input>/instrumentation/altimeter/qfe</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/fo-floor">
+			<input>/controls/lighting/fo-floor</input>
 			<c1>20</c1>
 		</lag_filter>
 		
@@ -697,6 +707,30 @@
 		
 		<lag_filter name="/systems/lighting/main-integ">
 			<input>/systems/lighting/main-integ-cmd</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<switch name="/systems/lighting/capt-floor-cmd">
+			<default value="0"/>
+			<test value="/controls/lighting/capt-floor">
+				/systems/electrical/generic/pwr ge 24
+			</test>
+		</switch>
+		
+		<lag_filter name="/systems/lighting/capt-floor">
+			<input>/systems/lighting/capt-floor-cmd</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<switch name="/systems/lighting/fo-floor-cmd">
+			<default value="0"/>
+			<test value="/controls/lighting/fo-floor">
+				/systems/electrical/generic/pwr ge 24
+			</test>
+		</switch>
+		
+		<lag_filter name="/systems/lighting/fo-floor">
+			<input>/systems/lighting/fo-floor-cmd</input>
 			<c1>20</c1>
 		</lag_filter>
 		

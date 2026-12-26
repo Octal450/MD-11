@@ -757,9 +757,11 @@
 		</iru-common>
 		<lighting n="0">
 			<beacon type="bool">0</beacon>
+			<capt-floor type="double">0</capt-floor>
 			<emer-lt type="double">0</emer-lt>
 			<fcp-flood type="double">0</fcp-flood>
 			<fcp-integ type="double">0</fcp-integ>
+			<fo-floor type="double">0</fo-floor>
 			<landing-light-l type="double">0</landing-light-l>
 			<landing-light-n type="double">0</landing-light-n>
 			<landing-light-r type="double">0</landing-light-r>
