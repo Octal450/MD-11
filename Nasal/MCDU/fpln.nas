@@ -91,6 +91,7 @@ var Fpln = {
 		m.scratchpadState = 0;
 		
 		m.Value = {
+			altPrefix: "",
 			gotPlan: 0,
 			index: 0,
 			indexStart: 0,
@@ -240,13 +241,21 @@ var Fpln = {
 							me.Display["R" ~ (i + 1)] = "\"  ";
 							me.Display.RFont[i] = FONT.large;
 						} else {
+							if (me.Value.list[i].wp.alt_cstr_type == "above") {
+								me.Value.altPrefix = "+";
+							} else if (me.Value.list[i].wp.alt_cstr_type == "below") {
+								me.Value.altPrefix = "-";
+							} else {
+								me.Value.altPrefix = "";
+							}
+							
 							# Temporary, until sufficient logic exists to determine which waypoints are climb and descent
 							if (fms.Internal.phase < 3 and me.Value.list[i].wp.alt_cstr >= fms.flightData.climbTransAlt) { # Climb FL
-								me.Display["R" ~ (i + 1)] = "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
+								me.Display["R" ~ (i + 1)] = me.Value.altPrefix ~ "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
 							} else if (fms.Internal.phase >= 3 and me.Value.list[i].wp.alt_cstr >= fms.flightData.descentTransAlt) { # Descent FL
-								me.Display["R" ~ (i + 1)] = "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
+								me.Display["R" ~ (i + 1)] = me.Value.altPrefix ~ "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
 							} else { # Altitude
-								me.Display["R" ~ (i + 1)] = sprintf("%d", me.Value.list[i].wp.alt_cstr);
+								me.Display["R" ~ (i + 1)] = me.Value.altPrefix ~ sprintf("%d", me.Value.list[i].wp.alt_cstr);
 							}
 							
 							if (me.Value.list[i].wp.alt_cstr_type == "computed") {
@@ -459,6 +468,7 @@ var DirIntc = {
 		m.scratchpadState = 0;
 		
 		m.Value = {
+			altPrefix: "",
 			gotPlan: 0,
 			index: 0,
 			indexStart: 0,
@@ -581,13 +591,21 @@ var DirIntc = {
 						me.Display["R" ~ (i + 1)] = "\"  ";
 						me.Display.RFont[i] = FONT.large;
 					} else {
+						if (me.Value.list[i].wp.alt_cstr_type == "above") {
+							me.Value.altPrefix = "+";
+						} else if (me.Value.list[i].wp.alt_cstr_type == "below") {
+							me.Value.altPrefix = "-";
+						} else {
+							me.Value.altPrefix = "";
+						}
+						
 						# Temporary, until sufficient logic exists to determine which waypoints are climb and descent
 						if (fms.Internal.phase < 3 and me.Value.list[i].wp.alt_cstr >= fms.flightData.climbTransAlt) { # Climb FL
-							me.Display["R" ~ (i + 1)] = "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
+							me.Display["R" ~ (i + 1)] = me.Value.altPrefix ~ "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
 						} else if (fms.Internal.phase >= 3 and me.Value.list[i].wp.alt_cstr >= fms.flightData.descentTransAlt) { # Descent FL
-							me.Display["R" ~ (i + 1)] = "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
+							me.Display["R" ~ (i + 1)] = me.Value.altPrefix ~ "FL" ~ sprintf("%03d", math.round(me.Value.list[i].wp.alt_cstr / 100));
 						} else { # Altitude
-							me.Display["R" ~ (i + 1)] = sprintf("%d", me.Value.list[i].wp.alt_cstr);
+							me.Display["R" ~ (i + 1)] = me.Value.altPrefix ~ sprintf("%d", me.Value.list[i].wp.alt_cstr);
 						}
 						
 						if (me.Value.list[i].wp.alt_cstr_type == "computed") {
