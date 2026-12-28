@@ -649,6 +649,16 @@
 			<apu-pwr type="bool">0</apu-pwr>
 			<battery type="bool">0</battery>
 			<cab-bus type="bool">1</cab-bus>
+			<covers n="0">
+				<battery type="bool">0</battery>
+				<cab-bus type="bool">0</cab-bus>
+				<gen-bus-fault-reset-1 type="bool">0</gen-bus-fault-reset-1>
+				<gen-bus-fault-reset-2 type="bool">0</gen-bus-fault-reset-2>
+				<gen-bus-fault-reset-3 type="bool">0</gen-bus-fault-reset-3>
+				<gen-drive-1 type="bool">0</gen-drive-1>
+				<gen-drive-2 type="bool">0</gen-drive-2>
+				<gen-drive-3 type="bool">0</gen-drive-3>
+			</covers>
 			<dc-tie-1 type="bool">1</dc-tie-1>
 			<dc-tie-3 type="bool">1</dc-tie-3>
 			<emer-pwr type="int">0</emer-pwr>
@@ -660,6 +670,9 @@
 			<gen-1 type="bool">1</gen-1>
 			<gen-2 type="bool">1</gen-2>
 			<gen-3 type="bool">1</gen-3>
+			<gen-bus-fault-reset-1 type="bool">0</gen-bus-fault-reset-1>
+			<gen-bus-fault-reset-2 type="bool">0</gen-bus-fault-reset-2>
+			<gen-bus-fault-reset-3 type="bool">0</gen-bus-fault-reset-3>
 			<gen-drive-1 type="bool">1</gen-drive-1>
 			<gen-drive-2 type="bool">1</gen-drive-2>
 			<gen-drive-3 type="bool">1</gen-drive-3>
@@ -697,6 +710,11 @@
 			<fu-reset type="bool">0</fu-reset>
 		</engines>
 		<fadec n="0">
+			<covers n="0">
+				<altn-1 type="bool">0</altn-1>
+				<altn-2 type="bool">0</altn-2>
+				<altn-3 type="bool">0</altn-3>
+			</covers>
 			<altn-1 type="bool">0</altn-1>
 			<altn-2 type="bool">0</altn-2>
 			<altn-3 type="bool">0</altn-3>
@@ -714,11 +732,16 @@
 			<yd-upper-a type="bool">1</yd-upper-a>
 			<yd-upper-b type="bool">1</yd-upper-b>
 		</fcc>
+		<fcs n="0">
+			<covers n="0">
+				<slat-stow type="bool">0</slat-stow>
+			</covers>
+			<slat-stow type="bool">0</slat-stow>
+		</fcs>
 		<flight n="0">
 			<dial-a-flap type="double">15</dial-a-flap> <!-- Rounded in md-11-fcc.xml -->
 			<elevator-trim type="double">-0.194</elevator-trim> <!-- About 3ANU -->
 			<elevator-trim-lever type="int">0</elevator-trim-lever>
-			<slat-stow type="bool">0</slat-stow>
 			<speedbrake-arm type="bool">0</speedbrake-arm>
 		</flight>
 		<fuel n="0">
@@ -744,6 +767,9 @@
 			<anti-skid type="bool">1</anti-skid>
 			<brake-parking type="bool">0</brake-parking>
 			<center-gear-up type="bool">0</center-gear-up>
+			<covers n="0">
+				<center-gear-up type="bool">0</center-gear-up>
+			</covers>
 			<lever type="int">3</lever>
 		</gear>
 		<hydraulics n="0">

@@ -30,7 +30,6 @@ var Controls = {
 		flaps: props.globals.getNode("/controls/flight/flaps"),
 		flapsTemp: 0,
 		rudderTrim: props.globals.getNode("/controls/flight/rudder-trim"),
-		slatStow: props.globals.getNode("/controls/flight/slat-stow"),
 		speedbrake: props.globals.getNode("/controls/flight/speedbrake"),
 		speedbrakeArm: props.globals.getNode("/controls/flight/speedbrake-arm"),
 		speedbrakeTemp: 0,

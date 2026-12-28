@@ -9,6 +9,7 @@
 	<effect>
 		<inherits-from>Effects/model-transparent</inherits-from>
 		<object-name>Lights</object-name>
+		<object-name>GlassCovers</object-name>
 		<object-name>overhead.text</object-name>
 	</effect>
 	
@@ -265,12 +266,12 @@
 		<object-name>GenBusFaultReset1.fault</object-name>
 		<object-name>GenBusFaultReset2.fault</object-name>
 		<object-name>GenBusFaultReset3.fault</object-name>
-		<object-name>IGN.off</object-name>
-		<object-name>IGN_A.a</object-name>
-		<object-name>IGN_A.manual</object-name>
-		<object-name>IGN_B.b</object-name>
-		<object-name>IGN_B.manual</object-name>
-		<object-name>IGN_OVRD.ovrdon</object-name>
+		<object-name>Ign.off</object-name>
+		<object-name>IgnA.a</object-name>
+		<object-name>IgnA.manual</object-name>
+		<object-name>IgnB.b</object-name>
+		<object-name>IgnB.manual</object-name>
+		<object-name>IgnOvrd.ovrdon</object-name>
 		<object-name>IRSNavOff1.navoff</object-name>
 		<object-name>IRSNavOff2.navoff</object-name>
 		<object-name>IRSNavOffAux.navoff</object-name>
@@ -321,12 +322,12 @@
 		<object-name>Dump.on</object-name>
 		<object-name>Econ.off</object-name>
 		<object-name>ElevFeel.manual</object-name>
-		<object-name>FADEC_MODE1.select</object-name>
-		<object-name>FADEC_MODE2.select</object-name>
-		<object-name>FADEC_MODE3.select</object-name>
-		<object-name>FADEC_MODE1.altn</object-name>
-		<object-name>FADEC_MODE2.altn</object-name>
-		<object-name>FADEC_MODE3.altn</object-name>
+		<object-name>FadecMode1.select</object-name>
+		<object-name>FadecMode2.select</object-name>
+		<object-name>FadecMode3.select</object-name>
+		<object-name>FadecMode1.altn</object-name>
+		<object-name>FadecMode2.altn</object-name>
+		<object-name>FadecMode3.altn</object-name>
 		<object-name>FlapLim.manual</object-name>
 		<object-name>FuelDumpEmerStop.stop</object-name>
 		<object-name>HydPress1.press</object-name>
@@ -449,15 +450,15 @@
 		<object-name>Bleed-3B.manf</object-name>
 		<object-name>Bleed-3B.temphi</object-name>
 		<object-name>Dump.on</object-name>
-		<object-name>FADEC_MODE1.select</object-name>
-		<object-name>FADEC_MODE2.select</object-name>
-		<object-name>FADEC_MODE3.select</object-name>
+		<object-name>FadecMode1.select</object-name>
+		<object-name>FadecMode2.select</object-name>
+		<object-name>FadecMode3.select</object-name>
 		<object-name>FuelDumpEmerStop.stop</object-name>
 		<object-name>GenBusFaultReset1.fault</object-name>
 		<object-name>GenBusFaultReset2.fault</object-name>
 		<object-name>GenBusFaultReset3.fault</object-name>
-		<object-name>IGN_A.manual</object-name>
-		<object-name>IGN_B.manual</object-name>
+		<object-name>IgnA.manual</object-name>
+		<object-name>IgnB.manual</object-name>
 		<object-name>Manf.drain</object-name>
 		<condition>
 			<equals>
@@ -624,7 +625,39 @@
 		</condition>
 	</animation>
 	
-	<!-- Gen Bus Reset Buttons -->
+	<!-- Gen Bus Fault Reset Buttons -->
+	<animation>
+		<type>rotate</type>
+		<object-name>GenBusFaultReset1Cover</object-name>
+		<property>controls/cockpit/overhead/gen-bus-fault-reset-1-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.796</x-m>
+			<y-m>0</y-m>
+			<z-m>-17.8019</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>GenBusFaultReset1Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/electrical/covers/gen-bus-fault-reset-1</property>
+			</binding>
+		</action>
+	</animation>
+	
 	<animation>
 		<type>pick</type>
 		<object-name>GenBusFaultReset1</object-name>
@@ -633,18 +666,29 @@
 			<button>0</button>
 			<repeatable>false</repeatable>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/gen-bus-fault-reset-1</property>
+				</condition>
 				<command>property-assign</command>
-				<property>controls/cockpit/overhead/gen-bus-fault-reset-1</property>
+				<property>controls/electrical/gen-bus-fault-reset-1</property>
 				<value>1</value>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/gen-bus-fault-reset-1</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
 				<binding>
 					<command>property-assign</command>
-					<property>controls/cockpit/overhead/gen-bus-fault-reset-1</property>
+					<property>controls/electrical/gen-bus-fault-reset-1</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/electrical/covers/gen-bus-fault-reset-1</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -654,13 +698,45 @@
 		<type>translate</type>
 		<object-name>GenBusFaultReset1</object-name>
 		<object-name>GenBusFaultReset1.fault</object-name>
-		<property>controls/cockpit/overhead/gen-bus-fault-reset-1</property>
+		<property>controls/electrical/gen-bus-fault-reset-1</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x>1</x>
 			<y>0</y>
 			<z>0</z>
 		</axis>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>GenBusFaultReset2Cover</object-name>
+		<property>controls/cockpit/overhead/gen-bus-fault-reset-2-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.796</x-m>
+			<y-m>0</y-m>
+			<z-m>-17.8019</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>GenBusFaultReset2Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/electrical/covers/gen-bus-fault-reset-2</property>
+			</binding>
+		</action>
 	</animation>
 	
 	<animation>
@@ -671,18 +747,29 @@
 			<button>0</button>
 			<repeatable>false</repeatable>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/gen-bus-fault-reset-2</property>
+				</condition>
 				<command>property-assign</command>
-				<property>controls/cockpit/overhead/gen-bus-fault-reset-2</property>
+				<property>controls/electrical/gen-bus-fault-reset-2</property>
 				<value>1</value>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/gen-bus-fault-reset-2</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
 				<binding>
 					<command>property-assign</command>
-					<property>controls/cockpit/overhead/gen-bus-fault-reset-2</property>
+					<property>controls/electrical/gen-bus-fault-reset-2</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/electrical/covers/gen-bus-fault-reset-2</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -692,13 +779,45 @@
 		<type>translate</type>
 		<object-name>GenBusFaultReset2</object-name>
 		<object-name>GenBusFaultReset2.fault</object-name>
-		<property>controls/cockpit/overhead/gen-bus-fault-reset-2</property>
+		<property>controls/electrical/gen-bus-fault-reset-2</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x>1</x>
 			<y>0</y>
 			<z>0</z>
 		</axis>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>GenBusFaultReset3Cover</object-name>
+		<property>controls/cockpit/overhead/gen-bus-fault-reset-3-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.796</x-m>
+			<y-m>0</y-m>
+			<z-m>-17.8019</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>GenBusFaultReset3Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/electrical/covers/gen-bus-fault-reset-3</property>
+			</binding>
+		</action>
 	</animation>
 	
 	<animation>
@@ -709,18 +828,29 @@
 			<button>0</button>
 			<repeatable>false</repeatable>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/gen-bus-fault-reset-3</property>
+				</condition>
 				<command>property-assign</command>
-				<property>controls/cockpit/overhead/gen-bus-fault-reset-3</property>
+				<property>controls/electrical/gen-bus-fault-reset-3</property>
 				<value>1</value>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/gen-bus-fault-reset-3</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
 				<binding>
 					<command>property-assign</command>
-					<property>controls/cockpit/overhead/gen-bus-fault-reset-3</property>
+					<property>controls/electrical/gen-bus-fault-reset-3</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/electrical/covers/gen-bus-fault-reset-3</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -730,7 +860,7 @@
 		<type>translate</type>
 		<object-name>GenBusFaultReset3</object-name>
 		<object-name>GenBusFaultReset3.fault</object-name>
-		<property>controls/cockpit/overhead/gen-bus-fault-reset-3</property>
+		<property>controls/electrical/gen-bus-fault-reset-3</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x>1</x>
@@ -2229,6 +2359,38 @@
 	
 	<!-- Battery -->
 	<animation>
+		<type>rotate</type>
+		<object-name>BatteryCover</object-name>
+		<property>controls/cockpit/overhead/battery-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.7946</x-m>
+			<y-m>0</y-m>
+			<z-m>-17.7506</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>BatteryCover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/electrical/covers/battery</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
 		<type>pick</type>
 		<object-name>Battery</object-name>
 		<object-name>Battery.off</object-name>
@@ -2236,13 +2398,26 @@
 			<button>0</button>
 			<repeatable>false</repeatable>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/battery</property>
+				</condition>
 				<command>property-toggle</command>
 				<property>controls/electrical/battery</property>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/battery</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/electrical/covers/battery</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
 		</action>
 	</animation>
 	<animation>
@@ -3173,6 +3348,38 @@
 	</animation>
 	
 	<animation>
+		<type>rotate</type>
+		<object-name>Drive1Cover</object-name>
+		<property>controls/cockpit/overhead/gen-drive-1-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.7958</x-m>
+			<y-m>0</y-m>
+			<z-m>-17.8366</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>Drive1Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/electrical/covers/gen-drive-1</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
 		<type>pick</type>
 		<object-name>Drive1</object-name>
 		<object-name>Drive1.disc</object-name>
@@ -3182,19 +3389,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<not><property>devices/status/keyboard/shift</property></not>
-				</condition>
-				<command>nasal</command>
-				<script>gui.popupTip("Irreversible Action: Shift click to use");</script>
-			</binding>
-			<binding>
-				<condition>
 					<and>
-						<property>devices/status/keyboard/shift</property>
 						<greater-than-equals>
 							<property>systems/electrical/bus/dc-bat</property>
 							<value>24</value>
 						</greater-than-equals>
+						<property>controls/electrical/covers/gen-drive-1</property>
 					</and>
 				</condition>
 				<command>property-assign</command>
@@ -3203,7 +3403,7 @@
 			</binding>
 			<binding>
 				<condition>
-					<property>devices/status/keyboard/shift</property>
+					<property>controls/electrical/covers/gen-drive-1</property>
 				</condition>
 				<command>property-assign</command>
 				<property>controls/cockpit/overhead/gen-drive-1</property>
@@ -3211,7 +3411,7 @@
 			</binding>
 			<binding>
 				<condition>
-					<property>devices/status/keyboard/shift</property>
+					<property>controls/electrical/covers/gen-drive-1</property>
 				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
@@ -3220,6 +3420,11 @@
 				<binding>
 					<command>property-assign</command>
 					<property>controls/cockpit/overhead/gen-drive-1</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/electrical/covers/gen-drive-1</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -3376,6 +3581,38 @@
 	</animation>
 	
 	<animation>
+		<type>rotate</type>
+		<object-name>Drive2Cover</object-name>
+		<property>controls/cockpit/overhead/gen-drive-2-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.7958</x-m>
+			<y-m>0</y-m>
+			<z-m>-17.8366</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>Drive2Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/electrical/covers/gen-drive-2</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
 		<type>pick</type>
 		<object-name>Drive2</object-name>
 		<object-name>Drive2.disc</object-name>
@@ -3385,19 +3622,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<not><property>devices/status/keyboard/shift</property></not>
-				</condition>
-				<command>nasal</command>
-				<script>gui.popupTip("Irreversible Action: Shift click to use");</script>
-			</binding>
-			<binding>
-				<condition>
 					<and>
-						<property>devices/status/keyboard/shift</property>
 						<greater-than-equals>
 							<property>systems/electrical/bus/dc-bat</property>
 							<value>24</value>
 						</greater-than-equals>
+						<property>controls/electrical/covers/gen-drive-2</property>
 					</and>
 				</condition>
 				<command>property-assign</command>
@@ -3406,7 +3636,7 @@
 			</binding>
 			<binding>
 				<condition>
-					<property>devices/status/keyboard/shift</property>
+					<property>controls/electrical/covers/gen-drive-2</property>
 				</condition>
 				<command>property-assign</command>
 				<property>controls/cockpit/overhead/gen-drive-2</property>
@@ -3414,7 +3644,7 @@
 			</binding>
 			<binding>
 				<condition>
-					<property>devices/status/keyboard/shift</property>
+					<property>controls/electrical/covers/gen-drive-2</property>
 				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
@@ -3423,6 +3653,11 @@
 				<binding>
 					<command>property-assign</command>
 					<property>controls/cockpit/overhead/gen-drive-2</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/electrical/covers/gen-drive-2</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -3579,6 +3814,38 @@
 	</animation>
 	
 	<animation>
+		<type>rotate</type>
+		<object-name>Drive3Cover</object-name>
+		<property>controls/cockpit/overhead/gen-drive-3-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.7958</x-m>
+			<y-m>0</y-m>
+			<z-m>-17.8366</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>Drive3Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/electrical/covers/gen-drive-3</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
 		<type>pick</type>
 		<object-name>Drive3</object-name>
 		<object-name>Drive3.disc</object-name>
@@ -3588,19 +3855,12 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<not><property>devices/status/keyboard/shift</property></not>
-				</condition>
-				<command>nasal</command>
-				<script>gui.popupTip("Irreversible Action: Shift click to use");</script>
-			</binding>
-			<binding>
-				<condition>
 					<and>
-						<property>devices/status/keyboard/shift</property>
 						<greater-than-equals>
 							<property>systems/electrical/bus/dc-bat</property>
 							<value>24</value>
 						</greater-than-equals>
+						<property>controls/electrical/covers/gen-drive-3</property>
 					</and>
 				</condition>
 				<command>property-assign</command>
@@ -3609,7 +3869,7 @@
 			</binding>
 			<binding>
 				<condition>
-					<property>devices/status/keyboard/shift</property>
+					<property>controls/electrical/covers/gen-drive-3</property>
 				</condition>
 				<command>property-assign</command>
 				<property>controls/cockpit/overhead/gen-drive-3</property>
@@ -3617,7 +3877,7 @@
 			</binding>
 			<binding>
 				<condition>
-					<property>devices/status/keyboard/shift</property>
+					<property>controls/electrical/covers/gen-drive-3</property>
 				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
@@ -3626,6 +3886,11 @@
 				<binding>
 					<command>property-assign</command>
 					<property>controls/cockpit/overhead/gen-drive-3</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/electrical/covers/gen-drive-3</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -3854,6 +4119,38 @@
 	</animation>
 	
 	<animation>
+		<type>rotate</type>
+		<object-name>CabBusCover</object-name>
+		<property>controls/cockpit/overhead/cab-bus-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.7958</x-m>
+			<y-m>0</y-m>
+			<z-m>-17.8367</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>CabBusCover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/electrical/covers/cab-bus</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
 		<type>pick</type>
 		<object-name>CabBus</object-name>
 		<object-name>CabBus.off</object-name>
@@ -3862,20 +4159,29 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-bat</property>
-						<value>24</value>
-					</greater-than-equals>
+					<and>
+						<greater-than-equals>
+							<property>systems/electrical/bus/dc-bat</property>
+							<value>24</value>
+						</greater-than-equals>
+						<property>controls/electrical/covers/cab-bus</property>
+					</and>
 				</condition>
 				<command>property-toggle</command>
 				<property>controls/electrical/cab-bus</property>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/cab-bus</property>
+				</condition>
 				<command>property-assign</command>
 				<property>controls/cockpit/overhead/cab-bus</property>
 				<value>1</value>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/electrical/covers/cab-bus</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
@@ -3883,6 +4189,11 @@
 				<binding>
 					<command>property-assign</command>
 					<property>controls/cockpit/overhead/cab-bus</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/electrical/covers/cab-bus</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -7546,36 +7857,82 @@
 	
 	<!-- FADEC/Engine Ignition Panel -->
 	<animation>
+		<type>rotate</type>
+		<object-name>FadecMode1Cover</object-name>
+		<property>controls/cockpit/overhead/fadec-altn-1-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.796</x-m>
+			<y-m>0</y-m>
+			<z-m>-18.0129</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
 		<type>pick</type>
-		<object-name>FADEC_MODE1</object-name>
-		<object-name>FADEC_MODE1.altn</object-name>
-		<object-name>FADEC_MODE1.select</object-name>
+		<object-name>FadecMode1Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/fadec/covers/altn-1</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>FadecMode1</object-name>
+		<object-name>FadecMode1.altn</object-name>
+		<object-name>FadecMode1.select</object-name>
 		<action>
 			<button>0</button>
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-bat</property>
-						<value>24</value>
-					</greater-than-equals>
+					<and>
+						<greater-than-equals>
+							<property>systems/electrical/bus/dc-bat</property>
+							<value>24</value>
+						</greater-than-equals>
+						<property>controls/fadec/covers/altn-1</property>
+					</and>
 				</condition>
 				<command>property-toggle</command>
 				<property>controls/fadec/altn-1</property>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/fadec/covers/altn-1</property>
+				</condition>
 				<command>property-assign</command>
-				<property>controls/cockpit/overhead/eng-1-altn</property>
+				<property>controls/cockpit/overhead/fadec-altn-1</property>
 				<value>1</value>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/fadec/covers/altn-1</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
 				<binding>
 					<command>property-assign</command>
-					<property>controls/cockpit/overhead/eng-1-altn</property>
+					<property>controls/cockpit/overhead/fadec-altn-1</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fadec/covers/altn-1</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -7583,10 +7940,10 @@
 	</animation>
 	<animation>
 		<type>translate</type>
-		<object-name>FADEC_MODE1</object-name>
-		<object-name>FADEC_MODE1.altn</object-name>
-		<object-name>FADEC_MODE1.select</object-name>
-		<property>controls/cockpit/overhead/eng-1-altn</property>
+		<object-name>FadecMode1</object-name>
+		<object-name>FadecMode1.altn</object-name>
+		<object-name>FadecMode1.select</object-name>
+		<property>controls/cockpit/overhead/fadec-altn-1</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x>1</x>
@@ -7596,7 +7953,7 @@
 	</animation>
 	<animation>
 		<type>select</type>
-		<object-name>FADEC_MODE1.altn</object-name>
+		<object-name>FadecMode1.altn</object-name>
 		<condition>
 			<or>
 				<equals>
@@ -7612,36 +7969,82 @@
 	</animation>
 	
 	<animation>
+		<type>rotate</type>
+		<object-name>FadecMode2Cover</object-name>
+		<property>controls/cockpit/overhead/fadec-altn-2-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.796</x-m>
+			<y-m>0</y-m>
+			<z-m>-18.0129</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
 		<type>pick</type>
-		<object-name>FADEC_MODE2</object-name>
-		<object-name>FADEC_MODE2.altn</object-name>
-		<object-name>FADEC_MODE2.select</object-name>
+		<object-name>FadecMode2Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/fadec/covers/altn-2</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>FadecMode2</object-name>
+		<object-name>FadecMode2.altn</object-name>
+		<object-name>FadecMode2.select</object-name>
 		<action>
 			<button>0</button>
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-bat</property>
-						<value>24</value>
-					</greater-than-equals>
+					<and>
+						<greater-than-equals>
+							<property>systems/electrical/bus/dc-bat</property>
+							<value>24</value>
+						</greater-than-equals>
+						<property>controls/fadec/covers/altn-2</property>
+					</and>
 				</condition>
 				<command>property-toggle</command>
 				<property>controls/fadec/altn-2</property>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/fadec/covers/altn-2</property>
+				</condition>
 				<command>property-assign</command>
-				<property>controls/cockpit/overhead/eng-2-altn</property>
+				<property>controls/cockpit/overhead/fadec-altn-2</property>
 				<value>1</value>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/fadec/covers/altn-2</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
 				<binding>
 					<command>property-assign</command>
-					<property>controls/cockpit/overhead/eng-2-altn</property>
+					<property>controls/cockpit/overhead/fadec-altn-2</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fadec/covers/altn-2</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -7649,10 +8052,10 @@
 	</animation>
 	<animation>
 		<type>translate</type>
-		<object-name>FADEC_MODE2</object-name>
-		<object-name>FADEC_MODE2.altn</object-name>
-		<object-name>FADEC_MODE2.select</object-name>
-		<property>controls/cockpit/overhead/eng-2-altn</property>
+		<object-name>FadecMode2</object-name>
+		<object-name>FadecMode2.altn</object-name>
+		<object-name>FadecMode2.select</object-name>
+		<property>controls/cockpit/overhead/fadec-altn-2</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x>1</x>
@@ -7662,7 +8065,7 @@
 	</animation>
 	<animation>
 		<type>select</type>
-		<object-name>FADEC_MODE2.altn</object-name>
+		<object-name>FadecMode2.altn</object-name>
 		<condition>
 			<or>
 				<equals>
@@ -7678,36 +8081,82 @@
 	</animation>
 	
 	<animation>
+		<type>rotate</type>
+		<object-name>FadecMode3Cover</object-name>
+		<property>controls/cockpit/overhead/fadec-altn-3-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.796</x-m>
+			<y-m>0</y-m>
+			<z-m>-18.0129</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
 		<type>pick</type>
-		<object-name>FADEC_MODE3</object-name>
-		<object-name>FADEC_MODE3.altn</object-name>
-		<object-name>FADEC_MODE3.select</object-name>
+		<object-name>FadecMode3Cover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/fadec/covers/altn-3</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>FadecMode3</object-name>
+		<object-name>FadecMode3.altn</object-name>
+		<object-name>FadecMode3.select</object-name>
 		<action>
 			<button>0</button>
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-bat</property>
-						<value>24</value>
-					</greater-than-equals>
+					<and>
+						<greater-than-equals>
+							<property>systems/electrical/bus/dc-bat</property>
+							<value>24</value>
+						</greater-than-equals>
+						<property>controls/fadec/covers/altn-3</property>
+					</and>
 				</condition>
 				<command>property-toggle</command>
 				<property>controls/fadec/altn-3</property>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/fadec/covers/altn-3</property>
+				</condition>
 				<command>property-assign</command>
-				<property>controls/cockpit/overhead/eng-3-altn</property>
+				<property>controls/cockpit/overhead/fadec-altn-3</property>
 				<value>1</value>
 			</binding>
 			<binding>
+				<condition>
+					<property>controls/fadec/covers/altn-3</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
 				<binding>
 					<command>property-assign</command>
-					<property>controls/cockpit/overhead/eng-3-altn</property>
+					<property>controls/cockpit/overhead/fadec-altn-3</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fadec/covers/altn-3</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -7715,10 +8164,10 @@
 	</animation>
 	<animation>
 		<type>translate</type>
-		<object-name>FADEC_MODE3</object-name>
-		<object-name>FADEC_MODE3.altn</object-name>
-		<object-name>FADEC_MODE3.select</object-name>
-		<property>controls/cockpit/overhead/eng-3-altn</property>
+		<object-name>FadecMode3</object-name>
+		<object-name>FadecMode3.altn</object-name>
+		<object-name>FadecMode3.select</object-name>
+		<property>controls/cockpit/overhead/fadec-altn-3</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x>1</x>
@@ -7728,7 +8177,7 @@
 	</animation>
 	<animation>
 		<type>select</type>
-		<object-name>FADEC_MODE3.altn</object-name>
+		<object-name>FadecMode3.altn</object-name>
 		<condition>
 			<or>
 				<equals>
@@ -7745,7 +8194,7 @@
 	
 	<animation>
 		<type>select</type>
-		<object-name>IGN.off</object-name>
+		<object-name>Ign.off</object-name>
 		<condition>
 			<or>
 				<and>
@@ -7768,9 +8217,9 @@
 	
 	<animation>
 		<type>pick</type>
-		<object-name>IGN_A</object-name>
-		<object-name>IGN_A.a</object-name>
-		<object-name>IGN_A.manual</object-name>
+		<object-name>IgnA</object-name>
+		<object-name>IgnA.a</object-name>
+		<object-name>IgnA.manual</object-name>
 		<action>
 			<button>0</button>
 			<repeatable>false</repeatable>
@@ -7804,9 +8253,9 @@
 	</animation>
 	<animation>
 		<type>translate</type>
-		<object-name>IGN_A</object-name>
-		<object-name>IGN_A.a</object-name>
-		<object-name>IGN_A.manual</object-name>
+		<object-name>IgnA</object-name>
+		<object-name>IgnA.a</object-name>
+		<object-name>IgnA.manual</object-name>
 		<property>controls/cockpit/overhead/ign-a</property>
 		<factor>-0.001</factor>
 		<axis>
@@ -7817,7 +8266,7 @@
 	</animation>
 	<animation>
 		<type>select</type>
-		<object-name>IGN_A.a</object-name>
+		<object-name>IgnA.a</object-name>
 		<condition>
 			<or>
 				<equals>
@@ -7834,9 +8283,9 @@
 	
 	<animation>
 		<type>pick</type>
-		<object-name>IGN_B</object-name>
-		<object-name>IGN_B.b</object-name>
-		<object-name>IGN_B.manual</object-name>
+		<object-name>IgnB</object-name>
+		<object-name>IgnB.b</object-name>
+		<object-name>IgnB.manual</object-name>
 		<action>
 			<button>0</button>
 			<repeatable>false</repeatable>
@@ -7870,9 +8319,9 @@
 	</animation>
 	<animation>
 		<type>translate</type>
-		<object-name>IGN_B</object-name>
-		<object-name>IGN_B.b</object-name>
-		<object-name>IGN_B.manual</object-name>
+		<object-name>IgnB</object-name>
+		<object-name>IgnB.b</object-name>
+		<object-name>IgnB.manual</object-name>
 		<property>controls/cockpit/overhead/ign-b</property>
 		<factor>-0.001</factor>
 		<axis>
@@ -7883,7 +8332,7 @@
 	</animation>
 	<animation>
 		<type>select</type>
-		<object-name>IGN_B.b</object-name>
+		<object-name>IgnB.b</object-name>
 		<condition>
 			<or>
 				<equals>
@@ -7900,8 +8349,8 @@
 	
 	<animation>
 		<type>pick</type>
-		<object-name>IGN_OVRD</object-name>
-		<object-name>IGN_OVRD.ovrdon</object-name>
+		<object-name>IgnOvrd</object-name>
+		<object-name>IgnOvrd.ovrdon</object-name>
 		<action>
 			<button>0</button>
 			<repeatable>false</repeatable>
@@ -7935,8 +8384,8 @@
 	</animation>
 	<animation>
 		<type>translate</type>
-		<object-name>IGN_OVRD</object-name>
-		<object-name>IGN_OVRD.ovrdon</object-name>
+		<object-name>IgnOvrd</object-name>
+		<object-name>IgnOvrd.ovrdon</object-name>
 		<property>controls/cockpit/overhead/ign-ovrd</property>
 		<factor>-0.001</factor>
 		<axis>
@@ -7947,7 +8396,7 @@
 	</animation>
 	<animation>
 		<type>select</type>
-		<object-name>IGN_OVRD.ovrdon</object-name>
+		<object-name>IgnOvrd.ovrdon</object-name>
 		<condition>
 			<or>
 				<equals>

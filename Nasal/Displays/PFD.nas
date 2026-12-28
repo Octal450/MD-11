@@ -2651,7 +2651,7 @@ var CanvasBase = {
 			me["Flaps_num"].hide();
 		}
 		
-		if (!Value.Misc.slatsOut and pts.Controls.Flight.slatStow.getBoolValue() and systems.FCS.flapsInput.getValue() >= 1) {
+		if (!Value.Misc.slatsOut and systems.FCS.Controls.slatStow.getBoolValue() and systems.FCS.flapsInput.getValue() >= 1) {
 			me["Slats_no"].show();
 		} else {
 			me["Slats_no"].hide();

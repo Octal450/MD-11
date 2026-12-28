@@ -23,6 +23,7 @@ var systemsInit = func() {
 	systems.ENGINES.init();
 	systems.FADEC.init();
 	systems.FCC.init();
+	systems.FCS.init();
 	systems.FUEL.init();
 	systems.GEAR.init();
 	systems.HYDRAULICS.init();

@@ -150,12 +150,25 @@ var ELECTRICAL = {
 		gen1: props.globals.getNode("/controls/electrical/gen-1"),
 		gen2: props.globals.getNode("/controls/electrical/gen-2"),
 		gen3: props.globals.getNode("/controls/electrical/gen-3"),
+		genBusFaultReset1: props.globals.getNode("/controls/electrical/gen-bus-fault-reset-1"),
+		genBusFaultReset2: props.globals.getNode("/controls/electrical/gen-bus-fault-reset-2"),
+		genBusFaultReset3: props.globals.getNode("/controls/electrical/gen-bus-fault-reset-3"),
 		genDrive1: props.globals.getNode("/controls/electrical/gen-drive-1"),
 		genDrive2: props.globals.getNode("/controls/electrical/gen-drive-2"),
 		genDrive3: props.globals.getNode("/controls/electrical/gen-drive-3"),
 		groundCart: props.globals.getNode("/controls/electrical/ground-cart"),
 		smokeElecAir: props.globals.getNode("/controls/electrical/smoke-elec-air"),
 		system: props.globals.getNode("/controls/electrical/system"),
+	},
+	Covers: {
+		battery: props.globals.getNode("/controls/electrical/covers/battery"),
+		cabBus: props.globals.getNode("/controls/electrical/covers/cab-bus"),
+		genBusFaultReset1: props.globals.getNode("/controls/electrical/covers/gen-bus-fault-reset-1"),
+		genBusFaultReset2: props.globals.getNode("/controls/electrical/covers/gen-bus-fault-reset-2"),
+		genBusFaultReset3: props.globals.getNode("/controls/electrical/covers/gen-bus-fault-reset-3"),
+		genDrive1: props.globals.getNode("/controls/electrical/covers/gen-drive-1"),
+		genDrive2: props.globals.getNode("/controls/electrical/covers/gen-drive-2"),
+		genDrive3: props.globals.getNode("/controls/electrical/covers/gen-drive-3"),
 	},
 	Failures: {
 		acTie1: props.globals.getNode("/systems/failures/electrical/ac-tie-1"),
@@ -211,12 +224,23 @@ var ELECTRICAL = {
 		me.Controls.gen1.setBoolValue(1);
 		me.Controls.gen2.setBoolValue(1);
 		me.Controls.gen3.setBoolValue(1);
+		me.Controls.genBusFaultReset1.setBoolValue(0);
+		me.Controls.genBusFaultReset2.setBoolValue(0);
+		me.Controls.genBusFaultReset3.setBoolValue(0);
 		me.Controls.genDrive1.setBoolValue(1);
 		me.Controls.genDrive2.setBoolValue(1);
 		me.Controls.genDrive3.setBoolValue(1);
 		me.Controls.groundCart.setBoolValue(0);
 		me.Controls.smokeElecAir.setValue(0);
 		me.Controls.system.setBoolValue(1);
+		me.Covers.battery.setBoolValue(0);
+		me.Covers.cabBus.setBoolValue(0);
+		me.Covers.genBusFaultReset1.setBoolValue(0);
+		me.Covers.genBusFaultReset2.setBoolValue(0);
+		me.Covers.genBusFaultReset3.setBoolValue(0);
+		me.Covers.genDrive1.setBoolValue(0);
+		me.Covers.genDrive2.setBoolValue(0);
+		me.Covers.genDrive3.setBoolValue(0);
 		me.Epcu.splitBuses.setBoolValue(0);
 		me.Source.Bat1.percent.setValue(99.9);
 		me.Source.Bat2.percent.setValue(99.9);

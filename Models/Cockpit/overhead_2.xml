@@ -9,22 +9,10 @@
 	<effect>
 		<inherits-from>Effects/model-transparent</inherits-from>
 		<object-name>Lights</object-name>
+		<object-name>GlassCovers</object-name>
+		<object-name>oh.glass.2</object-name>
 		<object-name>overhead.text.2</object-name>
 	</effect>
-	
-	<animation>
-		<type>shader</type>
-		<shader>chrome</shader>
-		<texture>chrome_cockpit.png</texture>
-		<object-name>oh.glass.2</object-name>
-	</animation>
-	
-	<animation>
-		<type>shader</type>
-		<shader>chrome</shader>
-		<texture>chrome_cockpit_red.png</texture>
-		<object-name>engine.fire.glass</object-name>
-	</animation>
 	
 	<animation>
 		<name>Integ Panel lighting</name>
