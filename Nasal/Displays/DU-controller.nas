@@ -60,8 +60,6 @@ var DUController = {
 	updatePfd1: 0,
 	updatePfd2: 0,
 	updateSd: 0,
-	xxNd1: props.globals.initNode("/instrumentation/nd/xx-nd1", 0, "BOOL"),
-	xxNd2: props.globals.initNode("/instrumentation/nd/xx-nd2", 0, "BOOL"),
 	blinkSd: func() {
 		me.BlinkSd.active = 1;
 		me.updateSd = 0;
@@ -166,7 +164,7 @@ var DUController = {
 		if (me.PowerSource.lEmerAc >= 112) {
 			if (!me.CounterDeu1.activeUp) {
 				me.CounterDeu1.activeUp = 1;
-				me.CounterDeu1.timeUp = me.elapsedSec + 1 + math.round((rand() * 0.2) - 0.1, 0.1);
+				me.CounterDeu1.timeUp = me.elapsedSec + 0.5 + math.round((rand() * 0.2) - 0.1, 0.1);
 			}
 			
 			me.CounterDeu1.activeDown = 0;
@@ -174,7 +172,7 @@ var DUController = {
 		} else {
 			if (!me.CounterDeu1.activeDown) {
 				me.CounterDeu1.activeDown = 1;
-				me.CounterDeu1.timeDown = me.elapsedSec + 0.9;
+				me.CounterDeu1.timeDown = me.elapsedSec + 0.4;
 			}
 			
 			if (me.CounterDeu1.timeDown < me.elapsedSec) {
@@ -186,7 +184,7 @@ var DUController = {
 		if (me.PowerSource.rEmerAc >= 112) {
 			if (!me.CounterDeu2.activeUp) {
 				me.CounterDeu2.activeUp = 1;
-				me.CounterDeu2.timeUp = me.elapsedSec + 1 + math.round((rand() * 0.2) - 0.1, 0.1);
+				me.CounterDeu2.timeUp = me.elapsedSec + 0.5 + math.round((rand() * 0.2) - 0.1, 0.1);
 			}
 			
 			me.CounterDeu2.activeDown = 0;
@@ -194,7 +192,7 @@ var DUController = {
 		} else {
 			if (!me.CounterDeu2.activeDown) {
 				me.CounterDeu2.activeDown = 1;
-				me.CounterDeu2.timeDown = me.elapsedSec + 0.9;
+				me.CounterDeu2.timeDown = me.elapsedSec + 0.4;
 			}
 			
 			if (me.CounterDeu2.timeDown < me.elapsedSec) {
@@ -206,7 +204,7 @@ var DUController = {
 		if (me.PowerSource.ac1 >= 112) {
 			if (!me.CounterDeu3.activeUp) {
 				me.CounterDeu3.activeUp = 1;
-				me.CounterDeu3.timeUp = me.elapsedSec + 1 + math.round((rand() * 0.2) - 0.1, 0.1);
+				me.CounterDeu3.timeUp = me.elapsedSec + 0.5 + math.round((rand() * 0.2) - 0.1, 0.1);
 			}
 			
 			me.CounterDeu3.activeDown = 0;
@@ -214,7 +212,7 @@ var DUController = {
 		} else {
 			if (!me.CounterDeu3.activeDown) {
 				me.CounterDeu3.activeDown = 1;
-				me.CounterDeu3.timeDown = me.elapsedSec + 0.9;
+				me.CounterDeu3.timeDown = me.elapsedSec + 0.4;
 			}
 			
 			if (me.CounterDeu3.timeDown < me.elapsedSec) {
@@ -253,28 +251,16 @@ var DUController = {
 					canvas_pfd.pfd1.update();
 					canvas_pfd.pfd1.page.show();
 				}
-				if (me.showX[0]) {
-					me.showX[0] = 0;
-					canvas_pfd.xx1.page.hide();
-				}
 			} else {
 				if (me.updatePfd1) {
 					me.updatePfd1 = 0;
 					canvas_pfd.pfd1.page.hide();
-				}
-				if (!me.showX[0]) {
-					me.showX[0] = 1;
-					canvas_pfd.xx1.page.show();
 				}
 			}
 		} else {
 			if (me.updatePfd1) {
 				me.updatePfd1 = 0;
 				canvas_pfd.pfd1.page.hide();
-			}
-			if (me.showX[0]) {
-				me.showX[0] = 0;
-				canvas_pfd.xx1.page.hide();
 			}
 		}
 		
@@ -309,10 +295,6 @@ var DUController = {
 						canvas_ead.geDials.page.show();
 					}
 				}
-				if (me.showX[2]) {
-					me.showX[2] = 0;
-					canvas_ead.xx.page.hide();
-				}
 			} else {
 				if (me.updateEad) {
 					me.updateEad = 0;
@@ -320,10 +302,6 @@ var DUController = {
 					canvas_ead.geTapes.page.hide();
 					canvas_ead.pwDials.page.hide();
 					canvas_ead.pwTapes.page.hide();
-				}
-				if (!me.showX[2]) {
-					me.showX[2] = 1;
-					canvas_ead.xx.page.show();
 				}
 			}
 		} else {
@@ -334,34 +312,25 @@ var DUController = {
 				canvas_ead.pwDials.page.hide();
 				canvas_ead.pwTapes.page.hide();
 			}
-			if (me.showX[2]) {
-				me.showX[2] = 0;
-				canvas_ead.xx.page.hide();
-			}
 		}
 		
 		# AC 1
 		if (me.PowerSource.ac1 >= 112 and pts.Instrumentation.Du.duDimmer[1].getValue() > 0.01) {
-			if (!me.updateNd1) {
-				me.updateNd1 = 1;
-				me.showNd1.setBoolValue(1); # Temporary
-			}
 			if (me.CounterDeu1.timeUp < me.elapsedSec) {
-				if (me.xxNd1.getBoolValue()) {
-					me.xxNd1.setBoolValue(0); # Temporary
+				if (!me.updateNd1) {
+					me.updateNd1 = 1;
+					me.showNd1.setBoolValue(1); # Temporary
 				}
 			} else {
-				if (!me.xxNd1.getBoolValue()) {
-					me.xxNd1.setBoolValue(1); # Temporary
+				if (me.updateNd1) {
+					me.updateNd1 = 0;
+					me.showNd1.setBoolValue(0); # Temporary
 				}
 			}
 		} else {
 			if (me.updateNd1) {
 				me.updateNd1 = 0;
 				me.showNd1.setBoolValue(0); # Temporary
-			}
-			if (me.xxNd1.getBoolValue()) {
-				me.xxNd1.setBoolValue(0); # Temporary
 			}
 		}
 		
@@ -373,18 +342,10 @@ var DUController = {
 					canvas_pfd.pfd2.update();
 					canvas_pfd.pfd2.page.show();
 				}
-				if (me.showX[5]) {
-					me.showX[5] = 0;
-					canvas_pfd.xx2.page.hide();
-				}
 			} else {
 				if (me.updatePfd2) {
 					me.updatePfd2 = 0;
 					canvas_pfd.pfd2.page.hide();
-				}
-				if (!me.showX[5]) {
-					me.showX[5] = 1;
-					canvas_pfd.xx2.page.show();
 				}
 			}
 		} else {
@@ -392,33 +353,24 @@ var DUController = {
 				me.updatePfd2 = 0;
 				canvas_pfd.pfd2.page.hide();
 			}
-			if (me.showX[5]) {
-				me.showX[5] = 0;
-				canvas_pfd.xx2.page.hide();
-			}
 		}
 		
 		if (me.PowerSource.ac3 >= 112 and pts.Instrumentation.Du.duDimmer[4].getValue() > 0.01) {
-			if (!me.updateNd2) {
-				me.updateNd2 = 1;
-				me.showNd2.setBoolValue(1); # Temporary
-			}
 			if (me.CounterDeu2.timeUp < me.elapsedSec) {
-				if (me.xxNd2.getBoolValue()) {
-					me.xxNd2.setBoolValue(0); # Temporary
+				if (!me.updateNd2) {
+					me.updateNd2 = 1;
+					me.showNd2.setBoolValue(1); # Temporary
 				}
 			} else {
-				if (!me.xxNd2.getBoolValue()) {
-					me.xxNd2.setBoolValue(1); # Temporary
+				if (me.updateNd2) {
+					me.updateNd2 = 0;
+					me.showNd2.setBoolValue(0); # Temporary
 				}
 			}
 		} else {
 			if (me.updateNd2) {
 				me.updateNd2 = 0;
 				me.showNd2.setBoolValue(0); # Temporary
-			}
-			if (me.xxNd2.getBoolValue()) {
-				me.xxNd2.setBoolValue(0); # Temporary
 			}
 		}
 		
@@ -439,28 +391,16 @@ var DUController = {
 						me.showSdPage(me.sdPage);
 					}
 				}
-				if (me.showX[3]) {
-					me.showX[3] = 0;
-					canvas_sd.xx.page.hide();
-				}
 			} else {
 				if (me.updateSd) {
 					me.updateSd = 0;
 					canvas_sd.CanvasBase.hidePages();
-				}
-				if (!me.showX[3]) {
-					me.showX[3] = 1;
-					canvas_sd.xx.page.show();
 				}
 			}
 		} else {
 			if (me.updateSd) {
 				me.updateSd = 0;
 				canvas_sd.CanvasBase.hidePages();
-			}
-			if (me.showX[3]) {
-				me.showX[3] = 0;
-				canvas_sd.xx.page.hide();
 			}
 		}
 		

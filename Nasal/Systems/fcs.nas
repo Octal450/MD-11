@@ -15,4 +15,14 @@ var FCS = {
 	spoilerL: props.globals.getNode("/systems/fcs/spoiler-left-deg"),
 	spoilerR: props.globals.getNode("/systems/fcs/spoiler-right-deg"),
 	stabilizerDeg: props.globals.getNode("/systems/fcs/stabilizer/final-deg"),
+	Controls: {
+		slatStow: props.globals.getNode("/controls/fcs/slat-stow"),
+	},
+	Covers: {
+		slatStow: props.globals.getNode("/controls/fcs/covers/slat-stow"),
+	},
+	init: func() {
+		me.Controls.slatStow.setBoolValue(0);
+		me.Covers.slatStow.setBoolValue(0);
+	},
 };

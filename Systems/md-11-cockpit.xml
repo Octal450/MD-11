@@ -52,6 +52,11 @@
 			<c1>20</c1>
 		</lag_filter>
 		
+		<lag_filter name="/controls/cockpit/center-gear-up-cover">
+			<input>/controls/gear/covers/center-gear-up</input>
+			<c1>20</c1>
+		</lag_filter>
+		
 		<lag_filter name="/controls/cockpit/compass">
 			<input>/controls/cockpit/compass-cmd</input>
 			<c1>10</c1>
@@ -406,6 +411,11 @@
 			<c1>20</c1>
 		</lag_filter>
 		
+		<lag_filter name="/controls/cockpit/slat-stow-cover">
+			<input>/controls/fcs/covers/slat-stow</input>
+			<c1>20</c1>
+		</lag_filter>
+		
 		<lag_filter name="/controls/cockpit/spoilers-lever-rotate">
 			<input>/systems/fcs/spoilers/lever-cmd</input>
 			<c1>20</c1>
@@ -465,6 +475,16 @@
 		</lag_filter>
 		
 		<!-- Overhead -->
+		<lag_filter name="/controls/cockpit/overhead/battery-cover">
+			<input>/controls/electrical/covers/battery</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/cab-bus-cover">
+			<input>/controls/electrical/covers/cab-bus</input>
+			<c1>20</c1>
+		</lag_filter>
+		
 		<lag_filter name="/controls/cockpit/overhead/cabin-aft-temp">
 			<input>/controls/pneumatics/cabin-aft-temp</input>
 			<c1>20</c1>
@@ -520,8 +540,53 @@
 			<c1>20</c1>
 		</lag_filter>
 		
+		<lag_filter name="/controls/cockpit/overhead/fadec-altn-1-cover">
+			<input>/controls/fadec/covers/altn-1</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/fadec-altn-2-cover">
+			<input>/controls/fadec/covers/altn-2</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/fadec-altn-3-cover">
+			<input>/controls/fadec/covers/altn-3</input>
+			<c1>20</c1>
+		</lag_filter>
+		
 		<lag_filter name="/controls/cockpit/overhead/flap-limit">
 			<input>/controls/fcc/flap-limit</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/gen-bus-fault-reset-1-cover">
+			<input>/controls/electrical/covers/gen-bus-fault-reset-1</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/gen-bus-fault-reset-2-cover">
+			<input>/controls/electrical/covers/gen-bus-fault-reset-2</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/gen-bus-fault-reset-3-cover">
+			<input>/controls/electrical/covers/gen-bus-fault-reset-3</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/gen-drive-1-cover">
+			<input>/controls/electrical/covers/gen-drive-1</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/gen-drive-2-cover">
+			<input>/controls/electrical/covers/gen-drive-2</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/gen-drive-3-cover">
+			<input>/controls/electrical/covers/gen-drive-3</input>
 			<c1>20</c1>
 		</lag_filter>
 		

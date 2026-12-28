@@ -10,9 +10,9 @@
 		<switch name="/systems/fcs/boom-rate">
 			<default value="0"/>
 			<test logic="OR" value="0.2">
-				/systems/hydraulics/sys-1-psi ge 1500
-				/systems/hydraulics/sys-2-psi ge 1500
-				/systems/hydraulics/sys-3-psi ge 1500
+				/systems/hydraulics/sys-1-psi ge 2200
+				/systems/hydraulics/sys-2-psi ge 2200
+				/systems/hydraulics/sys-3-psi ge 2200
 			</test>
 		</switch>
 		

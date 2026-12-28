@@ -37,6 +37,7 @@
 	<effect>
 		<inherits-from>Effects/model-transparent</inherits-from>
 		<object-name>dashboard.text</object-name>
+		<object-name>CenterGearUpCover</object-name>
 		<object-name>gearlever.glass</object-name>
 		<object-name>Lights</object-name>
 		<object-name>lightshade.left</object-name>
@@ -1246,6 +1247,38 @@
 	</animation>
 	
 	<animation>
+		<type>rotate</type>
+		<object-name>CenterGearUpCover</object-name>
+		<property>controls/cockpit/center-gear-up-cover</property>
+		<factor>-100</factor>
+		<center>
+			<x-m>-27.5089</x-m>
+			<y-m>0</y-m>
+			<z-m>6.9347</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>CenterGearUpCover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/gear/covers/center-gear-up</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
 		<type>pick</type>
 		<object-name>CenterGearUp</object-name>
 		<object-name>CenterGearUp.up</object-name>
@@ -1254,36 +1287,14 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<not><property>devices/status/keyboard/shift</property></not>
+					<property>controls/gear/covers/center-gear-up</property>
 				</condition>
-				<command>nasal</command>
-				<script>gui.popupTip("Irreversible Action: Shift click to use");</script>
-			</binding>
-			<binding>
-				<condition>
-					<and>
-						<property>devices/status/keyboard/shift</property>
-						<greater-than-equals>
-							<property>systems/electrical/bus/dc-bat</property>
-							<value>24</value>
-						</greater-than-equals>
-					</and>
-				</condition>
-				<command>property-assign</command>
+				<command>property-toggle</command>
 				<property>controls/gear/center-gear-up</property>
-				<value>1</value>
 			</binding>
 			<binding>
 				<condition>
-					<property>devices/status/keyboard/shift</property>
-				</condition>
-				<command>property-assign</command>
-				<property>controls/cockpit/center-gear-up</property>
-				<value>1</value>
-			</binding>
-			<binding>
-				<condition>
-					<property>devices/status/keyboard/shift</property>
+					<property>controls/gear/covers/center-gear-up</property>
 				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
@@ -1291,7 +1302,7 @@
 			<mod-up>
 				<binding>
 					<command>property-assign</command>
-					<property>controls/cockpit/center-gear-up</property>
+					<property>controls/gear/covers/center-gear-up</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -1317,7 +1328,7 @@
 		<type>translate</type>
 		<object-name>CenterGearUp</object-name>
 		<object-name>CenterGearUp.up</object-name>
-		<property>controls/cockpit/center-gear-up</property>
+		<property>controls/gear/center-gear-up</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x1-m>-27.5125</x1-m>

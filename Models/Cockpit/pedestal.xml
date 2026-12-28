@@ -6,13 +6,6 @@
 	
 	<path>pedestal.ac</path>
 	
-	<animation>
-		<type>shader</type>
-		<shader>chrome</shader>
-		<texture>chrome_cockpit.png</texture>
-		<object-name>dial-a-flap.glass</object-name>
-	</animation>
-	
 	<effect>
 		<inherits-from>Aircraft/MD-11/Models/Effects/engine</inherits-from>
 		<object-name>aileron.trim</object-name>
@@ -22,6 +15,7 @@
 		<inherits-from>Effects/model-transparent</inherits-from>
 		<object-name>ADGHandleLabel</object-name>
 		<object-name>SlatStow.on</object-name>
+		<object-name>SlatStowCover</object-name>
 		<object-name>pedestal.text</object-name>
 	</effect>
 	
@@ -1589,6 +1583,38 @@
 	</animation>
 	
 	<animation>
+		<type>rotate</type>
+		<object-name>SlatStowCover</object-name>
+		<property>controls/cockpit/slat-stow-cover</property>
+		<factor>-100</factor>
+		<center>
+			<x-m>-27.2774</x-m>
+			<y-m>0</y-m>
+			<z-m>6.71596</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>SlatStowCover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/fcs/covers/slat-stow</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
 		<type>pick</type>
 		<object-name>SlatStow</object-name>
 		<object-name>SlatStow.on</object-name>
@@ -1597,27 +1623,22 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<greater-than-equals>
-						<property>systems/electrical/bus/dc-bat</property>
-						<value>24</value>
-					</greater-than-equals>
+					<property>controls/fcs/covers/slat-stow</property>
 				</condition>
 				<command>property-toggle</command>
-				<property>controls/flight/slat-stow</property>
+				<property>controls/fcs/slat-stow</property>
 			</binding>
 			<binding>
-				<command>property-assign</command>
-				<property>controls/cockpit/slat-stow</property>
-				<value>1</value>
-			</binding>
-			<binding>
+				<condition>
+					<property>controls/fcs/covers/slat-stow</property>
+				</condition>
 				<command>nasal</command>
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
 				<binding>
 					<command>property-assign</command>
-					<property>controls/cockpit/slat-stow</property>
+					<property>controls/fcs/covers/slat-stow</property>
 					<value>0</value>
 				</binding>
 			</mod-up>
@@ -1629,7 +1650,7 @@
 		<condition>
 			<or>
 				<equals>
-					<property>controls/flight/slat-stow</property>
+					<property>controls/fcs/slat-stow</property>
 					<value>1</value>
 				</equals>
 				<equals>
@@ -1643,7 +1664,7 @@
 		<type>translate</type>
 		<object-name>SlatStow</object-name>
 		<object-name>SlatStow.on</object-name>
-		<property>controls/cockpit/slat-stow</property>
+		<property>controls/fcs/slat-stow</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x1-m>-27.2637</x1-m>

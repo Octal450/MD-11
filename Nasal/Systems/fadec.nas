@@ -32,6 +32,11 @@ var FADEC = {
 		altn2: props.globals.getNode("/controls/fadec/altn-2"),
 		altn3: props.globals.getNode("/controls/fadec/altn-3"),
 	},
+	Covers: {
+		altn1: props.globals.getNode("/controls/fadec/covers/altn-1"),
+		altn2: props.globals.getNode("/controls/fadec/covers/altn-2"),
+		altn3: props.globals.getNode("/controls/fadec/covers/altn-3"),
+	},
 	init: func() {
 		me.reverseEngage[0].setBoolValue(0);
 		me.reverseEngage[1].setBoolValue(0);
@@ -39,6 +44,9 @@ var FADEC = {
 		me.Controls.altn1.setBoolValue(0);
 		me.Controls.altn2.setBoolValue(0);
 		me.Controls.altn3.setBoolValue(0);
+		me.Covers.altn1.setBoolValue(0);
+		me.Covers.altn2.setBoolValue(0);
+		me.Covers.altn3.setBoolValue(0);
 		me.Limit.activeModeInt.setValue(0);
 		me.Limit.activeMode.setValue("T/O");
 		me.Limit.auto.setBoolValue(1);

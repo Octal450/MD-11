@@ -39,6 +39,9 @@ var GEAR = {
 		centerGearUp: props.globals.getNode("/controls/gear/center-gear-up"),
 		lever: props.globals.getNode("/controls/gear/lever"),
 	},
+	Covers: {
+		centerGearUp: props.globals.getNode("/controls/gear/covers/center-gear-up"),
+	},
 	Failures: {
 		centerActuator: props.globals.getNode("/systems/failures/gear/center-actuator"),
 		leftActuator: props.globals.getNode("/systems/failures/gear/left-actuator"),
@@ -50,6 +53,7 @@ var GEAR = {
 		me.Controls.antiSkid.setBoolValue(1);
 		me.Controls.brakeParking.setBoolValue(0);
 		me.Controls.centerGearUp.setBoolValue(0);
+		me.Covers.centerGearUp.setBoolValue(0);
 		me.TirePressurePsi.centerLInput.setValue(math.round((rand() * 6) + 167 , 0.1)); # Random between 167 and 163
 		me.TirePressurePsi.centerRInput.setValue(math.round((rand() * 6) + 167 , 0.1)); # Random between 167 and 163
 		me.TirePressurePsi.leftLAftInput.setValue(math.round((rand() * 6) + 207 , 0.1)); # Random between 207 and 213

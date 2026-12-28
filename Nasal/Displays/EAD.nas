@@ -6,7 +6,6 @@ var geDials = nil;
 var geTapes = nil;
 var pwDials = nil;
 var pwTapes = nil;
-var xx = nil;
 
 var Value = {
 	barRest: 0,
@@ -90,7 +89,6 @@ var CanvasBase = {
 		pwDials.setup();
 		pwTapes.page.hide();
 		pwTapes.setup();
-		xx.page.hide();
 		
 		Value.engType = pts.Options.eng.getValue();
 	},
@@ -1707,16 +1705,6 @@ var CanvasPwTapes = {
 	},
 };
 
-var CanvasXx = {
-	new: func(canvasGroup, file) {
-		var m = {parents: [CanvasXx]};
-		canvas.parsesvg(canvasGroup, file);
-		m.page = canvasGroup;
-		
-		return m;
-	},
-};
-
 var setup = func() {
 	display = canvas.new({
 		"name": "EAD",
@@ -1731,13 +1719,11 @@ var setup = func() {
 	var geTapesGroup = display.createGroup();
 	var pwDialsGroup = display.createGroup();
 	var pwTapesGroup = display.createGroup();
-	var xxGroup = display.createGroup();
 	
 	geDials = CanvasGeDials.new(geDialsGroup, "Aircraft/MD-11/Nasal/Displays/res/EAD-GE-Dials.svg");
 	geTapes = CanvasGeTapes.new(geTapesGroup, "Aircraft/MD-11/Nasal/Displays/res/EAD-GE-Tapes.svg");
 	pwDials = CanvasPwDials.new(pwDialsGroup, "Aircraft/MD-11/Nasal/Displays/res/EAD-PW-Dials.svg");
 	pwTapes = CanvasPwTapes.new(pwTapesGroup, "Aircraft/MD-11/Nasal/Displays/res/EAD-PW-Tapes.svg");
-	xx = CanvasXx.new(xxGroup, "Aircraft/MD-11/Nasal/Displays/res/XX.svg");
 	
 	CanvasBase.setup();
 	update.start();
