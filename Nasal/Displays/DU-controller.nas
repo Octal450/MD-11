@@ -48,7 +48,6 @@ var DUController = {
 	sdPageActive: "ENG",
 	showNd1: props.globals.initNode("/instrumentation/nd/show-nd1", 0, "BOOL"),
 	showNd2: props.globals.initNode("/instrumentation/nd/show-nd2", 0, "BOOL"),
-	showX: [0, 0, 0, 0, 0, 0],
 	singleCueFd: 0,
 	updateEad: 0,
 	updateIsfd: 0,

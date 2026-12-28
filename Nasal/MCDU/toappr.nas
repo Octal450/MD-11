@@ -31,7 +31,7 @@ var Takeoff = {
 			L1L: "FLEX",
 			L1: "",
 			L2L: "PACKS",
-			L2: "OFF",
+			L2: "",
 			L3L: "FLAP",
 			L3: "",
 			L4L: "V1",
