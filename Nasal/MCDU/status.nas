@@ -10,7 +10,7 @@ var AcStatus = {
 		databaseSelected: 1,
 		eng: props.globals.getNode("/options/eng-string").getValue(),
 		perfFactor: 0,
-		program: "PS4070541-924", # -924 software load
+		program: "PS4084794-924", # -924 software load
 	},
 	new: func(n) {
 		var m = {parents: [AcStatus]};
