@@ -44,24 +44,10 @@
 		<object-name>APUStartStop.on</object-name>
 		<object-name>APUStartStop.off</object-name>
 		<condition>
-			<or>
-				<greater-than-equals>
-					<property>systems/electrical/bus/dc-bat</property>
-					<value>24</value>
-				</greater-than-equals>
-				<greater-than-equals>
-					<property>systems/electrical/bus/dc-1</property>
-					<value>24</value>
-				</greater-than-equals>
-				<greater-than-equals>
-					<property>systems/electrical/bus/dc-2</property>
-					<value>24</value>
-				</greater-than-equals>
-				<greater-than-equals>
-					<property>systems/electrical/bus/dc-3</property>
-					<value>24</value>
-				</greater-than-equals>
-			</or>
+			<greater-than-equals>
+				<property>systems/electrical/bus/dc-bat</property>
+				<value>24</value>
+			</greater-than-equals>
 		</condition>
 	</animation>
 	

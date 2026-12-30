@@ -590,7 +590,7 @@ var CanvasFuel = {
 			me["TankTailEng2_p"].hide();
 		}
 		
-		# Tail Tank Upper Fill
+		# Tail Tank Fill
 		Value.Fuel.fillTail = systems.FUEL.Lights.fillStatusTail.getValue();
 		if (Value.Fuel.fillTail > 0) {
 			if (Value.Fuel.fillTail == 2) {
@@ -1192,9 +1192,6 @@ var KeyListFuel = [
 	"ManifoldAux_conn4",
 	"ManifoldAux_conn5",
 	"ManifoldAux_line",
-	"ManifoldAux_line10",
-	"ManifoldAux_line11",
-	"ManifoldAux_line12",
 	"ManifoldAux_line2",
 	"ManifoldAux_line3",
 	"ManifoldAux_line4",
@@ -1203,6 +1200,9 @@ var KeyListFuel = [
 	"ManifoldAux_line7",
 	"ManifoldAux_line8",
 	"ManifoldAux_line9",
+	"ManifoldAux_line10",
+	"ManifoldAux_line11",
+	"ManifoldAux_line12",
 	"Tank1_error",
 	"Tank1_qty",
 	"Tank1_qty_bar",
