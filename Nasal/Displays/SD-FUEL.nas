@@ -590,7 +590,7 @@ var CanvasFuel = {
 			me["TankTailEng2_p"].hide();
 		}
 		
-		# Tail Tank Upper Fill
+		# Tail Tank Fill
 		Value.Fuel.fillTail = systems.FUEL.Lights.fillStatusTail.getValue();
 		if (Value.Fuel.fillTail > 0) {
 			if (Value.Fuel.fillTail == 2) {
