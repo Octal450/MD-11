@@ -710,14 +710,14 @@
 			<fu-reset type="bool">0</fu-reset>
 		</engines>
 		<fadec n="0">
+			<altn-1 type="bool">0</altn-1>
+			<altn-2 type="bool">0</altn-2>
+			<altn-3 type="bool">0</altn-3>
 			<covers n="0">
 				<altn-1 type="bool">0</altn-1>
 				<altn-2 type="bool">0</altn-2>
 				<altn-3 type="bool">0</altn-3>
 			</covers>
-			<altn-1 type="bool">0</altn-1>
-			<altn-2 type="bool">0</altn-2>
-			<altn-3 type="bool">0</altn-3>
 		</fadec>
 		<fcc n="0">
 			<flap-limit type="int">0</flap-limit>
