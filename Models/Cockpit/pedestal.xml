@@ -1177,10 +1177,16 @@
 		<object-name>starter.1.off</object-name>
 		<condition>
 			<not>
-				<or>
-					<property>systems/ignition/starter-1</property>
-					<property>controls/switches/annun-test</property>
-				</or>
+				<and>
+					<greater-than-equals>
+						<property>systems/electrical/bus/l-emer-dc</property>
+						<value>24</value>
+					</greater-than-equals>
+					<or>
+						<property>systems/ignition/starter-1</property>
+						<property>controls/switches/annun-test</property>
+					</or>
+				</and>
 			</not>
 		</condition>
 	</animation>
@@ -1188,10 +1194,16 @@
 		<type>select</type>
 		<object-name>starter.1.on</object-name>
 		<condition>
-			<or>
-				<property>systems/ignition/starter-1</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<and>
+				<greater-than-equals>
+					<property>systems/electrical/bus/l-emer-dc</property>
+					<value>24</value>
+				</greater-than-equals>
+				<or>
+					<property>systems/ignition/starter-1</property>
+					<property>controls/switches/annun-test</property>
+				</or>
+			</and>
 		</condition>
 	</animation>
 	
@@ -1269,10 +1281,16 @@
 		<object-name>starter.2.off</object-name>
 		<condition>
 			<not>
-				<or>
-					<property>systems/ignition/starter-2</property>
-					<property>controls/switches/annun-test</property>
-				</or>
+				<and>
+					<greater-than-equals>
+						<property>systems/electrical/bus/l-emer-dc</property>
+						<value>24</value>
+					</greater-than-equals>
+					<or>
+						<property>systems/ignition/starter-2</property>
+						<property>controls/switches/annun-test</property>
+					</or>
+				</and>
 			</not>
 		</condition>
 	</animation>
@@ -1280,10 +1298,16 @@
 		<type>select</type>
 		<object-name>starter.2.on</object-name>
 		<condition>
-			<or>
-				<property>systems/ignition/starter-2</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<and>
+				<greater-than-equals>
+					<property>systems/electrical/bus/l-emer-dc</property>
+					<value>24</value>
+				</greater-than-equals>
+				<or>
+					<property>systems/ignition/starter-2</property>
+					<property>controls/switches/annun-test</property>
+				</or>
+			</and>
 		</condition>
 	</animation>
 	
@@ -1361,10 +1385,16 @@
 		<object-name>starter.3.off</object-name>
 		<condition>
 			<not>
-				<or>
-					<property>systems/ignition/starter-3</property>
-					<property>controls/switches/annun-test</property>
-				</or>
+				<and>
+					<greater-than-equals>
+						<property>systems/electrical/bus/l-emer-dc</property>
+						<value>24</value>
+					</greater-than-equals>
+					<or>
+						<property>systems/ignition/starter-3</property>
+						<property>controls/switches/annun-test</property>
+					</or>
+				</and>
 			</not>
 		</condition>
 	</animation>
@@ -1372,10 +1402,16 @@
 		<type>select</type>
 		<object-name>starter.3.on</object-name>
 		<condition>
-			<or>
-				<property>systems/ignition/starter-3</property>
-				<property>controls/switches/annun-test</property>
-			</or>
+			<and>
+				<greater-than-equals>
+					<property>systems/electrical/bus/l-emer-dc</property>
+					<value>24</value>
+				</greater-than-equals>
+				<or>
+					<property>systems/ignition/starter-3</property>
+					<property>controls/switches/annun-test</property>
+				</or>
+			</and>
 		</condition>
 	</animation>
 	
