@@ -1441,11 +1441,6 @@
 			<rate_limit>/systems/fuel/dump-r-valve-rate</rate_limit>
 		</actuator>
 		
-		<actuator name="/systems/fuel/dump-stop-valve">
-			<input>/controls/fuel/x-feed-3</input>
-			<rate_limit>/systems/fuel/valve-rate</rate_limit>
-		</actuator>
-		
 		<!-- Transfer Pumps -->
 		<switch name="/systems/fuel/trans-1-cmd">
 			<default value="0"/>
