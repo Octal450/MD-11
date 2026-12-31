@@ -255,6 +255,13 @@ var Instrumentation = {
 	},
 };
 
+var Limits = {
+	MassAndBalance: {
+		maximumLandingMassLbs: props.globals.getNode("/limits/mass-and-balance/maximum-landing-mass-lbs"),
+		maximumTakeoffMassLbs: props.globals.getNode("/limits/mass-and-balance/maximum-takeoff-mass-lbs"),
+	},
+};
+
 var Options = {
 	eng: props.globals.getNode("/options/eng"),
 	freighter: props.globals.getNode("/options/freighter"),

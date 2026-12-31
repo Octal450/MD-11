@@ -70,6 +70,7 @@
 				/systems/fuel/fsc/tank-1-lbs gt 11500
 				/systems/fuel/fsc/tank-2-lbs gt 11500
 				/systems/fuel/fsc/tank-3-lbs gt 11500
+				/controls/fuel/dump eq 0
 				/systems/fuel/system eq 1
 			</test>
 		</switch>
@@ -559,6 +560,9 @@
 		
 		<switch name="/systems/fuel/fsc/afi-cmd">
 			<default value="0"/>
+			<test value="0"> <!-- Don't know why, but it closes it meaning if upper pumps fail, lower manifold fuel is trapped -->
+				/controls/fuel/dump eq 1
+			</test>
 			<test logic="AND" value="0">
 				/systems/fuel/system eq 1
 				/systems/fuel/fsc/fill-tail eq 1
@@ -1410,6 +1414,32 @@
 		<actuator name="/systems/fuel/afi-valve">
 			<input>/systems/fuel/fsc/afi-cmd</input>
 			<rate_limit>/systems/fuel/valve-rate</rate_limit>
+		</actuator>
+		
+		<!-- Dump Valves -->
+		<switch name="/systems/fuel/dump-l-valve-rate">
+			<default value="0"/>
+			<test value="0.333"> <!-- 3 seconds -->
+				/systems/electrical/bus/l-emer-ac ge 112
+			</test>
+		</switch>
+		
+		<actuator name="/systems/fuel/dump-l-valve">
+			<input>/controls/fuel/dump</input>
+			<rate_limit>/systems/fuel/dump-l-valve-rate</rate_limit>
+		</actuator>
+		
+		
+		<switch name="/systems/fuel/dump-r-valve-rate">
+			<default value="0"/>
+			<test value="0.333"> <!-- 3 seconds -->
+				/systems/electrical/bus/r-emer-ac ge 112
+			</test>
+		</switch>
+		
+		<actuator name="/systems/fuel/dump-r-valve">
+			<input>/controls/fuel/dump</input>
+			<rate_limit>/systems/fuel/dump-r-valve-rate</rate_limit>
 		</actuator>
 		
 		<!-- Transfer Pumps -->
@@ -2863,6 +2893,20 @@
 			<test logic="AND" value="18">
 				propulsion/tank[4]/contents-lbs lt 6480
 				propulsion/tank[3]/contents-lbs ge 5010
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/lights/dump-l-disag">
+			<default value="0"/>
+			<test value="1">
+				/systems/fuel/dump-l-valve ne /controls/fuel/dump
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/lights/dump-r-disag">
+			<default value="0"/>
+			<test value="1">
+				/systems/fuel/dump-r-valve ne /controls/fuel/dump
 			</test>
 		</switch>
 	

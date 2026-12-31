@@ -51,6 +51,8 @@ var FUEL = {
 	},
 	Valve: {
 		afi: props.globals.getNode("/systems/fuel/afi-valve"),
+		dumpL: props.globals.getNode("/systems/fuel/dump-l-valve"),
+		dumpR: props.globals.getNode("/systems/fuel/dump-r-valve"),
 		xFeed1: props.globals.getNode("/systems/fuel/x-feed-1-valve"),
 		xFeed2: props.globals.getNode("/systems/fuel/x-feed-2-valve"),
 		xFeed3: props.globals.getNode("/systems/fuel/x-feed-3-valve"),
@@ -59,6 +61,8 @@ var FUEL = {
 	system: props.globals.getNode("/systems/fuel/system"),
 	Controls: {
 		altPump: props.globals.getNode("/controls/fuel/alt-pump"),
+		dump: props.globals.getNode("/controls/fuel/dump"),
+		dumpEmerStop: props.globals.getNode("/controls/fuel/dump-emer-stop"),
 		fill1: props.globals.getNode("/controls/fuel/fill-1"),
 		fill2: props.globals.getNode("/controls/fuel/fill-2"),
 		fill3: props.globals.getNode("/controls/fuel/fill-3"),
@@ -75,6 +79,10 @@ var FUEL = {
 		xFeed1: props.globals.getNode("/controls/fuel/x-feed-1"),
 		xFeed2: props.globals.getNode("/controls/fuel/x-feed-2"),
 		xFeed3: props.globals.getNode("/controls/fuel/x-feed-3"),
+	},
+	Covers: {
+		dump: props.globals.getNode("/controls/fuel/covers/dump"),
+		dumpEmerStop: props.globals.getNode("/controls/fuel/covers/dump-emer-stop"),
 	},
 	Failures: {
 		aftPump1: props.globals.getNode("/systems/failures/fuel/aft-pump-1"),
@@ -105,6 +113,8 @@ var FUEL = {
 		aftPump3PsiLow: props.globals.getNode("/systems/fuel/lights/aft-pump-3-psi-low"),
 		altPumpPsiLow: props.globals.getNode("/systems/fuel/lights/alt-pump-psi-low"),
 		apuStartPumpPsiLow: props.globals.getNode("/systems/fuel/lights/apu-start-pump-psi-low"),
+		dumpLDisag: props.globals.getNode("/systems/fuel/lights/dump-l-disag"),
+		dumpRDisag: props.globals.getNode("/systems/fuel/lights/dump-r-disag"),
 		fillStatus1: props.globals.getNode("/systems/fuel/lights/fill-status-1"),
 		fillStatus2: props.globals.getNode("/systems/fuel/lights/fill-status-2"),
 		fillStatus3: props.globals.getNode("/systems/fuel/lights/fill-status-3"),
@@ -133,6 +143,8 @@ var FUEL = {
 	init: func() {
 		me.resetFailures();
 		me.Controls.altPump.setBoolValue(0);
+		me.Controls.dump.setBoolValue(0);
+		me.Controls.dumpEmerStop.setBoolValue(0);
 		me.Controls.fill1.setBoolValue(0);
 		me.Controls.fill2.setBoolValue(0);
 		me.Controls.fill3.setBoolValue(0);
@@ -149,6 +161,8 @@ var FUEL = {
 		me.Controls.xFeed1.setBoolValue(0);
 		me.Controls.xFeed2.setBoolValue(0);
 		me.Controls.xFeed3.setBoolValue(0);
+		me.Covers.dump.setBoolValue(0);
+		me.Covers.dumpEmerStop.setBoolValue(0);
 		manualFuelLightt.stop();
 		me.Lights.manualFlash.setValue(0);
 	},

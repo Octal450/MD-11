@@ -520,6 +520,16 @@
 			<c1>20</c1>
 		</lag_filter>
 		
+		<lag_filter name="/controls/cockpit/overhead/dump-cover">
+			<input>/controls/fuel/covers/dump</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/dump-emer-stop-cover">
+			<input>/controls/fuel/covers/dump-emer-stop</input>
+			<c1>20</c1>
+		</lag_filter>
+		
 		<lag_filter name="/controls/cockpit/overhead/elevator-feel">
 			<input>/controls/fcc/elevator-feel</input>
 			<c1>20</c1>

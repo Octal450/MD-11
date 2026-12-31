@@ -37,6 +37,8 @@ var FlightData = {
 		m.descentSpeedEditMach = 0;
 		m.descentSpeedMode = 0; # 0 = ECON; 1 = MAX; 2 = EDIT
 		m.descentTransAlt = 18000;
+		m.dumpToLbs = math.round(pts.Limits.MassAndBalance.maximumLandingMassLbs.getValue() / 1000, 0.1);
+		m.dumpToLbsSet = 0;
 		m.flexActive = 0;
 		m.flexTemp = 0;
 		m.flightNumber = "";
@@ -85,6 +87,7 @@ var FlightDataOut = {
 	canCalcVspeeds: props.globals.getNode("/systems/fms/flight-data/can-calc-vspeeds"),
 	costIndex: props.globals.getNode("/systems/fms/flight-data/cost-index"),
 	cruiseFl: props.globals.getNode("/systems/fms/flight-data/cruise-fl"),
+	dumpToLbs: props.globals.getNode("/systems/fms/flight-data/dump-to-lbs"),
 	flexActive: props.globals.getNode("/systems/fms/flight-data/flex-active"),
 	flexTemp: props.globals.getNode("/systems/fms/flight-data/flex-temp"),
 	gwLbs: props.globals.getNode("/systems/fms/flight-data/gw-lbs"),

@@ -320,6 +320,7 @@
 		<object-name>Digits.TankAux</object-name>
 		<object-name>Digits.TankTail</object-name>
 		<object-name>Dump.on</object-name>
+		<object-name>DumpEmerStop.stop</object-name>
 		<object-name>Econ.off</object-name>
 		<object-name>ElevFeel.manual</object-name>
 		<object-name>FadecMode1.select</object-name>
@@ -329,7 +330,6 @@
 		<object-name>FadecMode2.altn</object-name>
 		<object-name>FadecMode3.altn</object-name>
 		<object-name>FlapLim.manual</object-name>
-		<object-name>FuelDumpEmerStop.stop</object-name>
 		<object-name>HydPress1.press</object-name>
 		<object-name>HydPress2.press</object-name>
 		<object-name>HydPress3.press</object-name>
@@ -449,11 +449,9 @@
 		<object-name>Bleed-2B.temphi</object-name>
 		<object-name>Bleed-3B.manf</object-name>
 		<object-name>Bleed-3B.temphi</object-name>
-		<object-name>Dump.on</object-name>
 		<object-name>FadecMode1.select</object-name>
 		<object-name>FadecMode2.select</object-name>
 		<object-name>FadecMode3.select</object-name>
-		<object-name>FuelDumpEmerStop.stop</object-name>
 		<object-name>GenBusFaultReset1.fault</object-name>
 		<object-name>GenBusFaultReset2.fault</object-name>
 		<object-name>GenBusFaultReset3.fault</object-name>
@@ -7281,6 +7279,226 @@
 						<value>1</value>
 					</equals>
 				</and>
+				<equals>
+					<property>controls/switches/annun-test</property>
+					<value>1</value>
+				</equals>
+			</or>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>DumpCover</object-name>
+		<property>controls/cockpit/overhead/dump-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.796</x-m>
+			<y-m>0</y-m>
+			<z-m>-18.0136</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>DumpCover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/fuel/covers/dump</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>Dump</object-name>
+		<object-name>Dump.on</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<condition>
+					<and>
+						<greater-than-equals>
+							<property>systems/electrical/bus/dc-bat</property>
+							<value>24</value>
+						</greater-than-equals>
+						<property>controls/fuel/covers/dump</property>
+					</and>
+				</condition>
+				<command>property-toggle</command>
+				<property>controls/fuel/dump</property>
+			</binding>
+			<binding>
+				<condition>
+					<property>controls/fuel/covers/dump</property>
+				</condition>
+				<command>property-assign</command>
+				<property>controls/cockpit/overhead/dump</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<condition>
+					<property>controls/fuel/covers/dump</property>
+				</condition>
+				<command>nasal</command>
+				<script>core.Sound.btn2();</script>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/cockpit/overhead/dump</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fuel/covers/dump</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+	</animation>
+	<animation>
+		<type>translate</type>
+		<object-name>Dump</object-name>
+		<object-name>Dump.on</object-name>
+		<property>controls/cockpit/overhead/dump</property>
+		<factor>-0.001</factor>
+		<axis>
+			<x>1</x>
+			<y>0</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>Dump.on</object-name>
+		<condition>
+			<or>
+				<equals>
+					<property>controls/fuel/dump</property>
+					<value>1</value>
+				</equals>
+				<equals>
+					<property>controls/switches/annun-test</property>
+					<value>1</value>
+				</equals>
+			</or>
+		</condition>
+	</animation>
+	
+	<animation>
+		<type>rotate</type>
+		<object-name>DumpEmerStopCover</object-name>
+		<property>controls/cockpit/overhead/dump-emer-stop-cover</property>
+		<factor>100</factor>
+		<center>
+			<x-m>-21.7918</x-m>
+			<y-m>0</y-m>
+			<z-m>-18.0494</z-m>
+		</center>
+		<axis>
+			<x>0</x>
+			<y>1</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>pick</type>
+		<object-name>DumpEmerStopCover</object-name>
+		<action>
+			<button>0</button>
+			<button>1</button>
+			<button>3</button>
+			<button>4</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<command>property-toggle</command>
+				<property>controls/fuel/covers/dump-emer-stop</property>
+			</binding>
+		</action>
+	</animation>
+	
+	<animation>
+		<type>pick</type>
+		<object-name>DumpEmerStop</object-name>
+		<object-name>DumpEmerStop.stop</object-name>
+		<action>
+			<button>0</button>
+			<repeatable>false</repeatable>
+			<binding>
+				<condition>
+					<and>
+						<greater-than-equals>
+							<property>systems/electrical/bus/dc-bat</property>
+							<value>24</value>
+						</greater-than-equals>
+						<property>controls/fuel/covers/dump-emer-stop</property>
+					</and>
+				</condition>
+				<command>property-toggle</command>
+				<property>controls/fuel/dump-emer-stop</property>
+			</binding>
+			<binding>
+				<condition>
+					<property>controls/fuel/covers/dump-emer-stop</property>
+				</condition>
+				<command>property-assign</command>
+				<property>controls/cockpit/overhead/dump-emer-stop</property>
+				<value>1</value>
+			</binding>
+			<binding>
+				<condition>
+					<property>controls/fuel/covers/dump-emer-stop</property>
+				</condition>
+				<command>nasal</command>
+				<script>core.Sound.btn2();</script>
+			</binding>
+			<mod-up>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/cockpit/overhead/dump-emer-stop</property>
+					<value>0</value>
+				</binding>
+				<binding>
+					<command>property-assign</command>
+					<property>controls/fuel/covers/dump-emer-stop</property>
+					<value>0</value>
+				</binding>
+			</mod-up>
+		</action>
+	</animation>
+	<animation>
+		<type>translate</type>
+		<object-name>DumpEmerStop</object-name>
+		<object-name>DumpEmerStop.stop</object-name>
+		<property>controls/cockpit/overhead/dump-emer-stop</property>
+		<factor>-0.001</factor>
+		<axis>
+			<x>1</x>
+			<y>0</y>
+			<z>0</z>
+		</axis>
+	</animation>
+	<animation>
+		<type>select</type>
+		<object-name>DumpEmerStop.stop</object-name>
+		<condition>
+			<or>
+				<equals>
+					<property>controls/fuel/dump-emer-stop</property>
+					<value>1</value>
+				</equals>
 				<equals>
 					<property>controls/switches/annun-test</property>
 					<value>1</value>

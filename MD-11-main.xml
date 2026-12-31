@@ -746,6 +746,12 @@
 		</flight>
 		<fuel n="0">
 			<alt-pump type="bool">0</alt-pump>
+			<covers n="0">
+				<dump type="bool">0</dump>
+				<dump-emer-stop type="bool">0</dump-emer-stop>
+			</covers>
+			<dump type="bool">0</dump>
+			<dump-emer-stop type="bool">0</dump-emer-stop>
 			<fill-1 type="bool">0</fill-1>
 			<fill-2 type="bool">0</fill-2>
 			<fill-3 type="bool">0</fill-3>
@@ -1992,6 +1998,7 @@
 				<can-calc-vspeeds type="bool">0</can-calc-vspeeds>
 				<cruise-fl type="int">0</cruise-fl>
 				<cost-index type="int">-1</cost-index>
+				<dump-to-lbs type="double">200</dump-to-lbs>
 				<flex-active type="bool">0</flex-active>
 				<flex-temp type="int">0</flex-temp>
 				<gw-lbs type="double">0</gw-lbs>
