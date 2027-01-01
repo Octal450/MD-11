@@ -1,5 +1,5 @@
 # McDonnell Douglas MD-11 FADEC
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var FADEC = {
 	altn: [props.globals.getNode("/systems/fadec/control-1/altn", 1), props.globals.getNode("/systems/fadec/control-2/altn", 1), props.globals.getNode("/systems/fadec/control-3/altn", 1)], # GE only

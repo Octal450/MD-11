@@ -1,5 +1,5 @@
 # Aircraft Configuration Center V2
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var CONFIG = {
 	minFgfs: split(".", getprop("/sim/minimum-fg-version")),

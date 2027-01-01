@@ -1,5 +1,5 @@
 # McDonnell Douglas MD-11 IRS
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var IRS = {
 	setHdg: 1,

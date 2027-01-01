@@ -1,5 +1,5 @@
 # McDonnell Douglas MD-11 Pressurization
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var PRESSURIZATION = {
 	Cabin: {
