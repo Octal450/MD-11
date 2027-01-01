@@ -1,8 +1,8 @@
 # McDonnell Douglas MD-11 Aircraft Core
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 print("------------------------------------------------");
-print("Copyright (c) 2017-2026 Josh Davidson (Octal450)");
+print("Copyright (c) 2017-2027 Josh Davidson (Octal450)");
 print("------------------------------------------------");
 
 setprop("/sim/menubar/default/menu[2]/item[2]/enabled", 0);

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 
 <!-- McDonnell Douglas MD-11 Fuel -->
-<!-- Copyright (c) 2026 Josh Davidson (Octal450) -->
+<!-- Copyright (c) 2027 Josh Davidson (Octal450) -->
 
 <system name="MD-11: Fuel">
 	
@@ -70,6 +70,7 @@
 				/systems/fuel/fsc/tank-1-lbs gt 11500
 				/systems/fuel/fsc/tank-2-lbs gt 11500
 				/systems/fuel/fsc/tank-3-lbs gt 11500
+				/controls/fuel/dump eq 0
 				/systems/fuel/system eq 1
 			</test>
 		</switch>
@@ -559,6 +560,9 @@
 		
 		<switch name="/systems/fuel/fsc/afi-cmd">
 			<default value="0"/>
+			<test value="0"> <!-- Don't know why, but it closes it meaning if upper pumps fail, lower manifold fuel is trapped -->
+				/controls/fuel/dump eq 1
+			</test>
 			<test logic="AND" value="0">
 				/systems/fuel/system eq 1
 				/systems/fuel/fsc/fill-tail eq 1
@@ -1412,6 +1416,31 @@
 			<rate_limit>/systems/fuel/valve-rate</rate_limit>
 		</actuator>
 		
+		<!-- Dump Valves -->
+		<switch name="/systems/fuel/dump-l-valve-rate">
+			<default value="0"/>
+			<test value="0.333"> <!-- 3 seconds -->
+				/systems/electrical/bus/l-emer-ac ge 112
+			</test>
+		</switch>
+		
+		<actuator name="/systems/fuel/dump-l-valve">
+			<input>/controls/fuel/dump</input>
+			<rate_limit>/systems/fuel/dump-l-valve-rate</rate_limit>
+		</actuator>
+		
+		<switch name="/systems/fuel/dump-r-valve-rate">
+			<default value="0"/>
+			<test value="0.333"> <!-- 3 seconds -->
+				/systems/electrical/bus/r-emer-ac ge 112
+			</test>
+		</switch>
+		
+		<actuator name="/systems/fuel/dump-r-valve">
+			<input>/controls/fuel/dump</input>
+			<rate_limit>/systems/fuel/dump-r-valve-rate</rate_limit>
+		</actuator>
+		
 		<!-- Transfer Pumps -->
 		<switch name="/systems/fuel/trans-1-cmd">
 			<default value="0"/>
@@ -1771,6 +1800,105 @@
 				</max>
 			</function>
 		</fcs_function>
+		
+		<!-- Fuel Dump -->
+		<switch name="/systems/fuel/dump/tank-1">
+			<default value="0"/>
+			<test logic="AND" value="0">
+				/systems/fuel/dump-l-valve lt 1
+				/systems/fuel/dump-r-valve lt 1
+			</test>
+			<test logic="AND" value="1">
+				/systems/fuel/x-feed-1-valve eq 1
+				<test logic="OR">
+					/systems/fuel/aft-pump-1 eq 1
+					/systems/fuel/fwd-pump-1 eq 1
+				</test>
+			</test>
+			<test value="1">
+				/systems/fuel/trans-1 eq 1
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/dump/tank-2">
+			<default value="0"/>
+			<test logic="AND" value="0">
+				/systems/fuel/dump-l-valve lt 1
+				/systems/fuel/dump-r-valve lt 1
+			</test>
+			<test logic="AND" value="1">
+				/systems/fuel/x-feed-2-valve eq 1
+				<test logic="OR">
+					/systems/fuel/aft-pump-2l eq 1
+					/systems/fuel/aft-pump-2r eq 1
+					/systems/fuel/fwd-pump-2 eq 1
+					/systems/fuel/apu-start-pump eq 1
+				</test>
+			</test>
+			<test value="1">
+				/systems/fuel/trans-2 eq 1
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/dump/tank-3">
+			<default value="0"/>
+			<test logic="AND" value="0">
+				/systems/fuel/dump-l-valve lt 1
+				/systems/fuel/dump-r-valve lt 1
+			</test>
+			<test logic="AND" value="1">
+				/systems/fuel/x-feed-3-valve eq 1
+				<test logic="OR">
+					/systems/fuel/aft-pump-3 eq 1
+					/systems/fuel/fwd-pump-3 eq 1
+				</test>
+			</test>
+			<test value="1">
+				/systems/fuel/trans-3 eq 1
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/dump/upper-aux-tank">
+			<default value="0"/>
+			<test logic="AND" value="0">
+				/systems/fuel/dump-l-valve lt 1
+				/systems/fuel/dump-r-valve lt 1
+			</test>
+			<test logic="OR" value="1">
+				/systems/fuel/trans-aux-upper-l eq 1
+				/systems/fuel/trans-aux-upper-r eq 1
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/dump/lower-aux-tank">
+			<default value="0"/>
+			<test logic="AND" value="0">
+				/systems/fuel/dump-l-valve lt 1
+				/systems/fuel/dump-r-valve lt 1
+			</test>
+			<test logic="AND" value="1">
+				/systems/fuel/afi-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-lower-l eq 1
+					/systems/fuel/trans-aux-lower-r eq 1
+				</test>
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/dump/tail-tank">
+			<default value="0"/>
+			<test logic="AND" value="0">
+				/systems/fuel/dump-l-valve lt 1
+				/systems/fuel/dump-r-valve lt 1
+			</test>
+			<test logic="AND" value="1">
+				/systems/fuel/afi-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-tail-l eq 1
+					/systems/fuel/trans-tail-r eq 1
+				</test>
+			</test>
+		</switch>
 	
 	</channel>
 	
@@ -1791,7 +1919,7 @@
 	
 	<channel name="JSB Fuel System">
 		
-		<!-- Main Tanks to Engine 1 Pipe -->
+		<!-- Tanks to Engine 1 Pipe -->
 		<switch name="/systems/fuel/internal/tank-1-inner-eng-1">
 			<default value="0"/>
 			<test logic="AND" value="9">
@@ -1827,7 +1955,48 @@
 			</test>
 		</switch>
 		
-		<!-- Main/Tail Tanks to Engine 2 Pipe -->
+		<switch name="/systems/fuel/internal/aux-tank-upper-eng-1">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/x-feed-1-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-upper-l eq 1
+					/systems/fuel/trans-aux-upper-r eq 1
+				</test>
+				propulsion/tank[5]/contents-lbs gt 10
+				propulsion/tank[8]/contents-lbs lt 9
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/internal/aux-tank-lower-eng-1">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/afi-valve eq 1
+				/systems/fuel/x-feed-1-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-lower-l eq 1
+					/systems/fuel/trans-aux-lower-r eq 1
+				</test>
+				propulsion/tank[6]/contents-lbs gt 10
+				propulsion/tank[8]/contents-lbs lt 9
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/internal/tail-tank-eng-1">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/afi-valve eq 1
+				/systems/fuel/x-feed-1-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-tail-l eq 1
+					/systems/fuel/trans-tail-r eq 1
+				</test>
+				propulsion/tank[7]/contents-lbs gt 10
+				propulsion/tank[8]/contents-lbs lt 9
+			</test>
+		</switch>
+		
+		<!-- Tanks to Engine 2 Pipe -->
 		<switch name="/systems/fuel/internal/tank-1-inner-eng-2">
 			<default value="0"/>
 			<test logic="AND" value="9">
@@ -1863,6 +2032,33 @@
 			</test>
 		</switch>
 		
+		<switch name="/systems/fuel/internal/aux-tank-upper-eng-2">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/x-feed-2-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-upper-l eq 1
+					/systems/fuel/trans-aux-upper-r eq 1
+				</test>
+				propulsion/tank[5]/contents-lbs gt 10
+				propulsion/tank[9]/contents-lbs lt 9
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/internal/aux-tank-lower-eng-2">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/afi-valve eq 1
+				/systems/fuel/x-feed-2-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-lower-l eq 1
+					/systems/fuel/trans-aux-lower-r eq 1
+				</test>
+				propulsion/tank[6]/contents-lbs gt 10
+				propulsion/tank[9]/contents-lbs lt 9
+			</test>
+		</switch>
+		
 		<switch name="/systems/fuel/internal/tail-tank-eng-2">
 			<default value="0"/>
 			<test logic="AND" value="9">
@@ -1870,9 +2066,19 @@
 				propulsion/tank[7]/contents-lbs gt 10
 				propulsion/tank[9]/contents-lbs lt 9
 			</test>
+			<test logic="AND" value="9">
+				/systems/fuel/afi-valve eq 1
+				/systems/fuel/x-feed-2-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-tail-l eq 1
+					/systems/fuel/trans-tail-r eq 1
+				</test>
+				propulsion/tank[7]/contents-lbs gt 10
+				propulsion/tank[9]/contents-lbs lt 9
+			</test>
 		</switch>
 		
-		<!-- Main Tanks to Engine 3 Pipe -->
+		<!-- Tanks to Engine 3 Pipe -->
 		<switch name="/systems/fuel/internal/tank-1-inner-eng-3">
 			<default value="0"/>
 			<test logic="AND" value="9">
@@ -1908,7 +2114,48 @@
 			</test>
 		</switch>
 		
-		<!-- Main Tanks to APU Pipe -->
+		<switch name="/systems/fuel/internal/aux-tank-upper-eng-3">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/x-feed-3-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-upper-l eq 1
+					/systems/fuel/trans-aux-upper-r eq 1
+				</test>
+				propulsion/tank[5]/contents-lbs gt 10
+				propulsion/tank[10]/contents-lbs lt 9
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/internal/aux-tank-lower-eng-3">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/afi-valve eq 1
+				/systems/fuel/x-feed-3-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-lower-l eq 1
+					/systems/fuel/trans-aux-lower-r eq 1
+				</test>
+				propulsion/tank[6]/contents-lbs gt 10
+				propulsion/tank[10]/contents-lbs lt 9
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/internal/tail-tank-eng-3">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/afi-valve eq 1
+				/systems/fuel/x-feed-3-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-tail-l eq 1
+					/systems/fuel/trans-tail-r eq 1
+				</test>
+				propulsion/tank[7]/contents-lbs gt 10
+				propulsion/tank[10]/contents-lbs lt 9
+			</test>
+		</switch>
+		
+		<!-- Tanks to APU Pipe -->
 		<switch name="/systems/fuel/internal/tank-1-inner-apu">
 			<default value="0"/>
 			<test logic="AND" value="4">
@@ -1940,6 +2187,47 @@
 				/systems/fuel/x-feed-2-valve eq 1
 				/systems/fuel/trans-3 eq 1
 				propulsion/tank[3]/contents-lbs gt 10
+				propulsion/tank[11]/contents-lbs lt 4
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/internal/aux-tank-upper-apu">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/x-feed-2-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-upper-l eq 1
+					/systems/fuel/trans-aux-upper-r eq 1
+				</test>
+				propulsion/tank[5]/contents-lbs gt 10
+				propulsion/tank[11]/contents-lbs lt 4
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/internal/aux-tank-lower-apu">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/afi-valve eq 1
+				/systems/fuel/x-feed-2-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-aux-lower-l eq 1
+					/systems/fuel/trans-aux-lower-r eq 1
+				</test>
+				propulsion/tank[6]/contents-lbs gt 10
+				propulsion/tank[11]/contents-lbs lt 4
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/internal/tail-tank-apu">
+			<default value="0"/>
+			<test logic="AND" value="9">
+				/systems/fuel/afi-valve eq 1
+				/systems/fuel/x-feed-2-valve eq 1
+				<test logic="OR">
+					/systems/fuel/trans-tail-l eq 1
+					/systems/fuel/trans-tail-r eq 1
+				</test>
+				propulsion/tank[7]/contents-lbs gt 10
 				propulsion/tank[11]/contents-lbs lt 4
 			</test>
 		</switch>
@@ -2486,6 +2774,10 @@
 		</summer>
 		
 		<summer name="/systems/fuel/internal/aux-tank-upper-flow-rate">
+			<input>-/systems/fuel/internal/aux-tank-upper-eng-1</input>
+			<input>-/systems/fuel/internal/aux-tank-upper-eng-2</input>
+			<input>-/systems/fuel/internal/aux-tank-upper-eng-3</input>
+			<input>-/systems/fuel/internal/aux-tank-upper-apu</input>
 			<input>-/systems/fuel/internal/aux-tank-upper-tank-1-inner</input>
 			<input>-/systems/fuel/internal/aux-tank-upper-tank-2</input>
 			<input>-/systems/fuel/internal/aux-tank-upper-tank-3-inner</input>
@@ -2496,6 +2788,10 @@
 		</summer>
 		
 		<summer name="/systems/fuel/internal/aux-tank-lower-flow-rate">
+			<input>-/systems/fuel/internal/aux-tank-lower-eng-1</input>
+			<input>-/systems/fuel/internal/aux-tank-lower-eng-2</input>
+			<input>-/systems/fuel/internal/aux-tank-lower-eng-3</input>
+			<input>-/systems/fuel/internal/aux-tank-lower-apu</input>
 			<input>-/systems/fuel/internal/aux-tank-lower-upper</input>
 			<input>-/systems/fuel/internal/aux-tank-lower-tank-1-inner</input>
 			<input>-/systems/fuel/internal/aux-tank-lower-tank-2</input>
@@ -2505,8 +2801,11 @@
 		</summer>
 		
 		<summer name="/systems/fuel/internal/tail-tank-flow-rate">
-			<input>-/systems/fuel/internal/tail-tank-aux-upper</input>
+			<input>-/systems/fuel/internal/tail-tank-eng-1</input>
 			<input>-/systems/fuel/internal/tail-tank-eng-2</input>
+			<input>-/systems/fuel/internal/tail-tank-eng-3</input>
+			<input>-/systems/fuel/internal/tail-tank-apu</input>
+			<input>-/systems/fuel/internal/tail-tank-aux-upper</input>
 			<input>-/systems/fuel/internal/tail-tank-tank-1-inner</input>
 			<input>-/systems/fuel/internal/tail-tank-tank-2</input>
 			<input>-/systems/fuel/internal/tail-tank-tank-3-inner</input>
@@ -2523,6 +2822,9 @@
 			<input>/systems/fuel/internal/tank-1-inner-eng-1</input>
 			<input>/systems/fuel/internal/tank-2-eng-1</input>
 			<input>/systems/fuel/internal/tank-3-inner-eng-1</input>
+			<input>/systems/fuel/internal/aux-tank-upper-eng-1</input>
+			<input>/systems/fuel/internal/aux-tank-lower-eng-1</input>
+			<input>/systems/fuel/internal/tail-tank-eng-1</input>
 			<output>propulsion/tank[8]/external-flow-rate-pps</output>
 		</summer>
 		
@@ -2530,6 +2832,8 @@
 			<input>/systems/fuel/internal/tank-1-inner-eng-2</input>
 			<input>/systems/fuel/internal/tank-2-eng-2</input>
 			<input>/systems/fuel/internal/tank-3-inner-eng-2</input>
+			<input>/systems/fuel/internal/aux-tank-upper-eng-2</input>
+			<input>/systems/fuel/internal/aux-tank-lower-eng-2</input>
 			<input>/systems/fuel/internal/tail-tank-eng-2</input>
 			<output>propulsion/tank[9]/external-flow-rate-pps</output>
 		</summer>
@@ -2538,6 +2842,9 @@
 			<input>/systems/fuel/internal/tank-1-inner-eng-3</input>
 			<input>/systems/fuel/internal/tank-2-eng-3</input>
 			<input>/systems/fuel/internal/tank-3-inner-eng-3</input>
+			<input>/systems/fuel/internal/aux-tank-upper-eng-3</input>
+			<input>/systems/fuel/internal/aux-tank-lower-eng-3</input>
+			<input>/systems/fuel/internal/tail-tank-eng-3</input>
 			<output>propulsion/tank[10]/external-flow-rate-pps</output>
 		</summer>
 		
@@ -2545,6 +2852,9 @@
 			<input>/systems/fuel/internal/tank-1-inner-apu</input>
 			<input>/systems/fuel/internal/tank-2-apu</input>
 			<input>/systems/fuel/internal/tank-3-inner-apu</input>
+			<input>/systems/fuel/internal/aux-tank-upper-apu</input>
+			<input>/systems/fuel/internal/aux-tank-lower-apu</input>
+			<input>/systems/fuel/internal/tail-tank-apu</input>
 			<output>propulsion/tank[11]/external-flow-rate-pps</output>
 		</summer>
 	
@@ -2863,6 +3173,20 @@
 			<test logic="AND" value="18">
 				propulsion/tank[4]/contents-lbs lt 6480
 				propulsion/tank[3]/contents-lbs ge 5010
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/lights/dump-l-disag">
+			<default value="0"/>
+			<test value="1">
+				/systems/fuel/dump-l-valve ne /controls/fuel/dump
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/lights/dump-r-disag">
+			<default value="0"/>
+			<test value="1">
+				/systems/fuel/dump-r-valve ne /controls/fuel/dump
 			</test>
 		</switch>
 	

@@ -1,5 +1,5 @@
 # 2D Panel Common
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var font_mapper = func(family, weight) {
 	return "LiberationFonts/LiberationSans-Regular.ttf";

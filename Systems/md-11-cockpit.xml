@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 
 <!-- McDonnell Douglas MD-11 Cockpit -->
-<!-- Copyright (c) 2026 Josh Davidson (Octal450) -->
+<!-- Copyright (c) 2027 Josh Davidson (Octal450) -->
 
 <system name="MD-11: Cockpit"> <!-- Everything here is after all systems -->
 	
@@ -517,6 +517,16 @@
 		
 		<lag_filter name="/controls/cockpit/overhead/cockpit-temp">
 			<input>/controls/pneumatics/cockpit-temp</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/dump-cover">
+			<input>/controls/fuel/covers/dump</input>
+			<c1>20</c1>
+		</lag_filter>
+		
+		<lag_filter name="/controls/cockpit/overhead/dump-emer-stop-cover">
+			<input>/controls/fuel/covers/dump-emer-stop</input>
 			<c1>20</c1>
 		</lag_filter>
 		

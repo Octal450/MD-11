@@ -1,5 +1,5 @@
 # McDonnell Douglas MD-11 SD
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var CanvasFuel = {
 	new: func(canvasGroup, file) {
@@ -10,14 +10,6 @@ var CanvasFuel = {
 	},
 	getKeys: func() {
 		return KeyListFuel;
-	},
-	setup: func() {
-		# Hide unimplemented objects
-		me["Dump"].hide();
-		me["GW"].hide();
-		me["GW_label"].hide();
-		me["GW_thousands"].hide();
-		me["GW_units"].hide();
 	},
 	update: func() {
 		Value.Misc.wow = pts.Position.wow.getBoolValue();
@@ -76,17 +68,27 @@ var CanvasFuel = {
 			me["CG_box"].hide();
 		}
 		
-		# GW (except error X) is hidden in most pictures but is in FCOM, need to investigate what makes it show, hidden in setup() for now
-		#if (fms.flightData.gwLbs > 0) {
-		#	Value.Misc.gw = math.round(fms.flightData.gwLbs * 1000, 100);
-		#	me["GW"].setText(right(sprintf("%d", Value.Misc.gw), 3));
-		#	me["GW_thousands"].setText(sprintf("%d", math.floor(Value.Misc.gw / 1000)));
-		#	me["GW"].show();
-		#	me["GW_thousands"].show();
-		#} else {
-		#	me["GW"].hide();
-		#	me["GW_thousands"].hide();
-		#}
+		Value.Fuel.dumpCmd = systems.FUEL.Controls.dump.getBoolValue();
+		if (Value.Fuel.dumpCmd) {
+			if (fms.flightData.gwLbs > 0) {
+				Value.Misc.gw = math.round(fms.flightData.gwLbs * 1000, 100);
+				me["GW"].setText(right(sprintf("%d", Value.Misc.gw), 3));
+				me["GW_thousands"].setText(sprintf("%d", math.floor(Value.Misc.gw / 1000)));
+				me["GW"].show();
+				me["GW_thousands"].show();
+			} else {
+				me["GW"].hide();
+				me["GW_thousands"].hide();
+			}
+			
+			me["GW_label"].show();
+			me["GW_units"].show();
+		} else {
+			me["GW"].hide();
+			me["GW_label"].hide();
+			me["GW_units"].hide();
+			me["GW_thousands"].hide();
+		}
 		
 		Value.Misc.fuel = math.round(pts.Consumables.Fuel.totalFuelActual.getValue(), 100);
 		me["Fuel_thousands"].setText(sprintf("%d", math.floor(Value.Misc.fuel / 1000)));
@@ -619,7 +621,7 @@ var CanvasFuel = {
 		Value.Fuel.Schematic.tank1TransLine = systems.FUEL.PumpPsi.trans1.getValue() >= 15;
 		Value.Fuel.Schematic.tank2AftLLine = systems.FUEL.PumpPsi.aftPump2L.getValue() >= 15;
 		Value.Fuel.Schematic.tank2AftRLine = systems.FUEL.PumpPsi.aftPump2R.getValue() >= 15;
-		Value.Fuel.Schematic.tank2APULine = systems.FUEL.PumpPsi.apuStartPump.getValue() >= 15;
+		Value.Fuel.Schematic.tank2ApuLine = systems.FUEL.PumpPsi.apuStartPump.getValue() >= 15;
 		Value.Fuel.Schematic.tank2FwdLine = systems.FUEL.PumpPsi.fwdPump2.getValue() >= 15;
 		Value.Fuel.Schematic.tank2TransLine = systems.FUEL.PumpPsi.trans2.getValue() >= 15;
 		Value.Fuel.Schematic.tank3AftLine = systems.FUEL.PumpPsi.aftPump3.getValue() >= 15;
@@ -639,29 +641,32 @@ var CanvasFuel = {
 		
 		Value.Fuel.Schematic.tank2AftLine = (Value.Fuel.Schematic.tank2AftLLine and !Value.Fuel.cutoff[4]) or Value.Fuel.Schematic.tank2AftRLine2;
 		
-		Value.Fuel.Schematic.tank2AftApuLine2 = (Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2APULine) and !Value.Fuel.cutoff[4];
-		Value.Fuel.Schematic.tank2AftApuLine = ((Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2APULine) and !Value.Fuel.cutoff[1]) or ((Value.Fuel.Schematic.tank2FwdLine or Value.Fuel.Schematic.xFeed2Line) and !Value.Fuel.cutoff[3]);
+		Value.Fuel.Schematic.tank2AftApuLine2 = (Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2ApuLine) and !Value.Fuel.cutoff[4];
+		Value.Fuel.Schematic.tank2AftApuLine = ((Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2ApuLine) and !Value.Fuel.cutoff[1]) or ((Value.Fuel.Schematic.tank2FwdLine or Value.Fuel.Schematic.xFeed2Line) and !Value.Fuel.cutoff[3]);
 		
 		Value.Fuel.afiValve = systems.FUEL.Valve.afi.getValue() == 1;
-		Value.Fuel.xFeed1 = systems.FUEL.Valve.xFeed1.getValue() == 1 and !Value.Fuel.cutoff[0];
-		Value.Fuel.xFeed2 = systems.FUEL.Valve.xFeed2.getValue() == 1 and !Value.Fuel.cutoff[4];
-		Value.Fuel.xFeed3 = systems.FUEL.Valve.xFeed3.getValue() == 1 and !Value.Fuel.cutoff[2];
+		Value.Fuel.xFeed1 = systems.FUEL.Valve.xFeed1.getValue() == 1;
+		Value.Fuel.xFeed2 = systems.FUEL.Valve.xFeed2.getValue() == 1;
+		Value.Fuel.xFeed3 = systems.FUEL.Valve.xFeed3.getValue() == 1;
+		Value.Fuel.Schematic.xFeed1 = Value.Fuel.xFeed1 and !Value.Fuel.cutoff[0];
+		Value.Fuel.Schematic.xFeed2 = Value.Fuel.xFeed2 and !Value.Fuel.cutoff[4];
+		Value.Fuel.Schematic.xFeed3 = Value.Fuel.xFeed3 and !Value.Fuel.cutoff[2];
 		
 		Value.Fuel.Schematic.afiValveTailLine = Value.Fuel.afiValve and Value.Fuel.fillTail and
 			(Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine);
 		
-		Value.Fuel.Schematic.afiValveMainLine = Value.Fuel.afiValve and (Value.Fuel.fill1 == 2 or Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.xFeed1 or Value.Fuel.xFeed2 or Value.Fuel.xFeed3) and
+		Value.Fuel.Schematic.afiValveMainLine = Value.Fuel.afiValve and (Value.Fuel.fill1 == 2 or Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.Schematic.xFeed1 or Value.Fuel.Schematic.xFeed2 or Value.Fuel.Schematic.xFeed3) and
 			(Value.Fuel.Schematic.tankAuxLowerLLine or Value.Fuel.Schematic.tankAuxLowerRLine or Value.Fuel.Schematic.tankTailLLine or Value.Fuel.Schematic.tankTailRLine);
 		
 		Value.Fuel.Schematic.afiValveLine = Value.Fuel.Schematic.afiValveTailLine or Value.Fuel.Schematic.afiValveMainLine;
 		
-		Value.Fuel.Schematic.xFeed1Line = Value.Fuel.xFeed1 and
+		Value.Fuel.Schematic.xFeed1Line = Value.Fuel.Schematic.xFeed1 and
 			(Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine or Value.Fuel.Schematic.afiValveMainLine);
 		
-		Value.Fuel.Schematic.xFeed2Line = Value.Fuel.xFeed2 and
+		Value.Fuel.Schematic.xFeed2Line = Value.Fuel.Schematic.xFeed2 and
 			(Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine or Value.Fuel.Schematic.afiValveMainLine);
 		
-		Value.Fuel.Schematic.xFeed3Line = Value.Fuel.xFeed3 and
+		Value.Fuel.Schematic.xFeed3Line = Value.Fuel.Schematic.xFeed3 and
 			(Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine or Value.Fuel.Schematic.afiValveMainLine);
 		
 		Value.Fuel.Schematic.tank1TransFillLine = (Value.Fuel.fill1 == 2 and
@@ -679,21 +684,21 @@ var CanvasFuel = {
 			(Value.Fuel.Schematic.xFeed3Line and
 			(Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine or Value.Fuel.Schematic.afiValveMainLine));
 		
-		Value.Fuel.Schematic.manifoldAuxLine = (Value.Fuel.Schematic.tank1TransLine and (Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.xFeed2 or Value.Fuel.xFeed3)) or
-			((Value.Fuel.fill1 == 2 or Value.Fuel.xFeed1) and (Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine)) or
+		Value.Fuel.Schematic.manifoldAuxLine = (Value.Fuel.Schematic.tank1TransLine and (Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.Schematic.xFeed2 or Value.Fuel.Schematic.xFeed3)) or
+			((Value.Fuel.fill1 == 2 or Value.Fuel.Schematic.xFeed1) and (Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine)) or
 			(Value.Fuel.Schematic.tank1TransLine and Value.Fuel.Schematic.afiValveTailLine) or ((Value.Fuel.fill1 == 2 or Value.Fuel.Schematic.xFeed1Line) and Value.Fuel.Schematic.afiValveMainLine);
 		
-		Value.Fuel.Schematic.manifoldAuxLine2 = (Value.Fuel.Schematic.tank1TransLine and (Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.xFeed2 or Value.Fuel.xFeed3)) or
-			((Value.Fuel.fill1 == 2 or Value.Fuel.xFeed1) and (Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine)) or
+		Value.Fuel.Schematic.manifoldAuxLine2 = (Value.Fuel.Schematic.tank1TransLine and (Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.Schematic.xFeed2 or Value.Fuel.Schematic.xFeed3)) or
+			((Value.Fuel.fill1 == 2 or Value.Fuel.Schematic.xFeed1) and (Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine)) or
 			(Value.Fuel.Schematic.tank1TransLine and Value.Fuel.Schematic.afiValveTailLine) or ((Value.Fuel.fill1 == 2 or Value.Fuel.Schematic.xFeed1Line) and Value.Fuel.Schematic.afiValveMainLine);
 		
-		Value.Fuel.Schematic.manifoldAuxLine3 = ((Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tankAuxUpperLLine) and (Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.xFeed2 or Value.Fuel.xFeed3)) or
-			((Value.Fuel.Schematic.tankAuxUpperRLine or Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine) and (Value.Fuel.fill1 == 2 or Value.Fuel.xFeed1)) or
+		Value.Fuel.Schematic.manifoldAuxLine3 = ((Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tankAuxUpperLLine) and (Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.Schematic.xFeed2 or Value.Fuel.Schematic.xFeed3)) or
+			((Value.Fuel.Schematic.tankAuxUpperRLine or Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine) and (Value.Fuel.fill1 == 2 or Value.Fuel.Schematic.xFeed1)) or
 			((Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tankAuxUpperLLine) and Value.Fuel.Schematic.afiValveTailLine) or ((Value.Fuel.fill1 == 2 or Value.Fuel.Schematic.xFeed1Line) and Value.Fuel.Schematic.afiValveMainLine);
 		
 		Value.Fuel.Schematic.manifoldAuxLine4 = ((Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine) and
-			(Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.xFeed2 or Value.Fuel.xFeed3)) or
-			((Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine) and (Value.Fuel.fill1 == 2 or Value.Fuel.xFeed1)) or
+			(Value.Fuel.fill2 == 2 or Value.Fuel.fill3 == 2 or Value.Fuel.Schematic.xFeed2 or Value.Fuel.Schematic.xFeed3)) or
+			((Value.Fuel.Schematic.tank2TransLine or Value.Fuel.Schematic.tank3TransLine) and (Value.Fuel.fill1 == 2 or Value.Fuel.Schematic.xFeed1)) or
 			((Value.Fuel.Schematic.tank1TransLine or Value.Fuel.Schematic.tankAuxUpperLLine or Value.Fuel.Schematic.tankAuxUpperRLine) and Value.Fuel.Schematic.afiValveTailLine) or
 			((Value.Fuel.fill1 == 2 or Value.Fuel.Schematic.xFeed1Line) and Value.Fuel.Schematic.afiValveMainLine);
 		
@@ -733,23 +738,96 @@ var CanvasFuel = {
 		Value.Fuel.Schematic.manifoldAuxConn5 = (Value.Fuel.Schematic.manifoldAuxLine7 + Value.Fuel.Schematic.manifoldAuxLine8 + Value.Fuel.Schematic.manifoldAuxLine10) > 1;
 		
 		Value.Fuel.Schematic.tank1TransConn = (Value.Fuel.Schematic.tank1TransLine + Value.Fuel.Schematic.tank1TransFillLine + Value.Fuel.Schematic.manifoldAuxLine) > 1;
-		Value.Fuel.Schematic.tank2TransConn = (Value.Fuel.Schematic.tank2TransLine + Value.Fuel.Schematic.tank2TransFillLine + Value.Fuel.Schematic.manifoldAuxLine4) > 1;
-		Value.Fuel.Schematic.tank3TransConn = (Value.Fuel.Schematic.tank3TransLine + Value.Fuel.Schematic.tank3TransFillLine + Value.Fuel.Schematic.manifoldAuxLine5) > 1;
+		Value.Fuel.Schematic.tank2TransConn = (Value.Fuel.Schematic.tank2TransLine + Value.Fuel.Schematic.tank2TransFillLine + Value.Fuel.Schematic.manifoldAuxLine5) > 1;
+		Value.Fuel.Schematic.tank3TransConn = (Value.Fuel.Schematic.tank3TransLine + Value.Fuel.Schematic.tank3TransFillLine + Value.Fuel.Schematic.manifoldAuxLine6) > 1;
 		
 		Value.Fuel.Schematic.eng1Line2 = Value.Fuel.Schematic.tank1AftLine2 or (Value.Fuel.Schematic.tank1FwdLine and !Value.Fuel.cutoff[0]);
 		Value.Fuel.Schematic.eng1Line = Value.Fuel.Schematic.eng1Line2 or Value.Fuel.Schematic.xFeed1Line;
+		Value.Fuel.Schematic.eng1Conn = (Value.Fuel.Schematic.eng1Line + Value.Fuel.Schematic.eng1Line2 + Value.Fuel.Schematic.xFeed1Line) > 1;
 		
-		Value.Fuel.Schematic.eng2Line3 = ((Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2APULine or Value.Fuel.Schematic.tank2FwdLine) and !Value.Fuel.cutoff[1]) or (Value.Fuel.Schematic.xFeed2Line and !Value.Fuel.cutoff[3]);
-		Value.Fuel.Schematic.eng2Line2 = (Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2APULine or Value.Fuel.Schematic.tank2FwdLine or Value.Fuel.Schematic.xFeed2Line) and !Value.Fuel.cutoff[1];
+		Value.Fuel.Schematic.eng2Line3 = ((Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2ApuLine or Value.Fuel.Schematic.tank2FwdLine) and !Value.Fuel.cutoff[1]) or (Value.Fuel.Schematic.xFeed2Line and !Value.Fuel.cutoff[3]);
+		Value.Fuel.Schematic.eng2Line2 = (Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2ApuLine or Value.Fuel.Schematic.tank2FwdLine or Value.Fuel.Schematic.xFeed2Line) and !Value.Fuel.cutoff[1];
 		Value.Fuel.Schematic.eng2Line = Value.Fuel.Schematic.eng2Line2 or (Value.Fuel.Schematic.tankTailEng2Line and !Value.Fuel.cutoff[1]);
 		Value.Fuel.Schematic.eng2Conn = (Value.Fuel.Schematic.eng2Line2 + Value.Fuel.Schematic.eng2Line3 + Value.Fuel.Schematic.xFeed2Line) > 1;
 		
-		Value.Fuel.Schematic.apuLine = (Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2APULine or Value.Fuel.Schematic.tank2FwdLine or Value.Fuel.Schematic.xFeed2Line) and !Value.Fuel.cutoff[3];
+		Value.Fuel.Schematic.apuLine = (Value.Fuel.Schematic.tank2AftLine or Value.Fuel.Schematic.tank2ApuLine or Value.Fuel.Schematic.tank2FwdLine or Value.Fuel.Schematic.xFeed2Line) and !Value.Fuel.cutoff[3];
 		Value.Fuel.Schematic.tank2AftApuConn = (Value.Fuel.Schematic.tank2AftApuLine + Value.Fuel.Schematic.tank2AftApuLine2 + Value.Fuel.Schematic.apuLine) > 1;
 		Value.Fuel.Schematic.tank2AftFwdConn = (Value.Fuel.Schematic.tank2AftApuLine + Value.Fuel.Schematic.eng2Line3 + Value.Fuel.Schematic.tank2FwdLine) > 1;
 		
 		Value.Fuel.Schematic.eng3Line2 = Value.Fuel.Schematic.tank3AftLine2 or (Value.Fuel.Schematic.tank3FwdLine and !Value.Fuel.cutoff[2]);
 		Value.Fuel.Schematic.eng3Line = Value.Fuel.Schematic.eng3Line2 or Value.Fuel.Schematic.xFeed3Line;
+		Value.Fuel.Schematic.eng3Conn = (Value.Fuel.Schematic.eng3Line + Value.Fuel.Schematic.eng3Line2 + Value.Fuel.Schematic.xFeed3Line) > 1;
+		
+		# Schematic Lines Phase 1 (Dumping)
+		# Doing this separately as the logic is very complex already, introducing a bunch of new sources and destinations makes things messy
+		Value.Fuel.dumpL = systems.FUEL.Valve.dumpL.getValue() == 1;
+		Value.Fuel.dumpR = systems.FUEL.Valve.dumpR.getValue() == 1;
+		Value.Fuel.dump = Value.Fuel.dumpL or Value.Fuel.dumpR;
+		
+		Value.Fuel.dumpMain1 = Value.Fuel.dump and Value.Fuel.xFeed1 and (Value.Fuel.Schematic.tank1AftLine or Value.Fuel.Schematic.tank1FwdLine);
+		Value.Fuel.dumpMain2 = Value.Fuel.dump and Value.Fuel.xFeed2 and (Value.Fuel.Schematic.tank2AftLLine or Value.Fuel.Schematic.tank2AftRLine or Value.Fuel.Schematic.tank2ApuLine or Value.Fuel.Schematic.tank2FwdLine);
+		Value.Fuel.dumpMain3 = Value.Fuel.dump and Value.Fuel.xFeed3 and (Value.Fuel.Schematic.tank3AftLine or Value.Fuel.Schematic.tank3FwdLine);
+			
+		Value.Fuel.dumpTrans1 = Value.Fuel.dump and Value.Fuel.Schematic.tank1TransLine;
+		Value.Fuel.dumpTrans2 = Value.Fuel.dump and Value.Fuel.Schematic.tank2TransLine;
+		Value.Fuel.dumpTrans3 = Value.Fuel.dump and Value.Fuel.Schematic.tank3TransLine;
+		Value.Fuel.dumpUpperL = Value.Fuel.dump and Value.Fuel.Schematic.tankAuxUpperLLine;
+		Value.Fuel.dumpUpperR = Value.Fuel.dump and Value.Fuel.Schematic.tankAuxUpperRLine;
+		Value.Fuel.dumpLowerL = Value.Fuel.dump and Value.Fuel.afiValve and Value.Fuel.Schematic.tankAuxLowerLLine;
+		Value.Fuel.dumpLowerR = Value.Fuel.dump and Value.Fuel.afiValve and Value.Fuel.Schematic.tankAuxLowerRLine;
+		Value.Fuel.dumpTailL = Value.Fuel.dump and Value.Fuel.afiValve and Value.Fuel.Schematic.tankTailLLine;
+		Value.Fuel.dumpTailR = Value.Fuel.dump and Value.Fuel.afiValve and Value.Fuel.Schematic.tankTailRLine;
+		Value.Fuel.dumpAfi = Value.Fuel.dumpLowerL or Value.Fuel.dumpLowerR or Value.Fuel.dumpTailL or Value.Fuel.dumpTailR;
+		
+		Value.Fuel.SchematicDump.dumpLine = Value.Fuel.dumpMain1 or Value.Fuel.dumpMain2 or Value.Fuel.dumpMain3 or Value.Fuel.dumpTrans1 or Value.Fuel.dumpTrans2 or
+			Value.Fuel.dumpTrans3 or Value.Fuel.dumpUpperL or Value.Fuel.dumpUpperR or Value.Fuel.dumpAfi;
+		
+		Value.Fuel.SchematicDump.tank1AftLine2 = Value.Fuel.dumpMain1 and Value.Fuel.Schematic.tank1AftLine;
+		Value.Fuel.SchematicDump.eng1Line2 = Value.Fuel.dumpMain1;
+		Value.Fuel.SchematicDump.tank1TransFillLine = Value.Fuel.dumpMain1;
+		Value.Fuel.SchematicDump.xFeed1Line = Value.Fuel.dumpMain1;
+		Value.Fuel.SchematicDump.eng1Conn = (Value.Fuel.SchematicDump.eng1Line2 + Value.Fuel.SchematicDump.xFeed1Line) > 1;
+		
+		Value.Fuel.SchematicDump.tank2AftRLine2 = Value.Fuel.dumpMain2 and Value.Fuel.Schematic.tank2AftRLine;
+		Value.Fuel.SchematicDump.tank2AftLine = Value.Fuel.dumpMain2 and (Value.Fuel.Schematic.tank2AftLLine or Value.Fuel.Schematic.tank2AftRLine);
+		Value.Fuel.SchematicDump.tank2AftApuLine2 = Value.Fuel.SchematicDump.tank2AftLine or (Value.Fuel.dumpMain2 and Value.Fuel.Schematic.tank2ApuLine);
+		Value.Fuel.SchematicDump.tank2AftApuLine = Value.Fuel.SchematicDump.tank2AftApuLine2;
+		Value.Fuel.SchematicDump.eng2Line3 = Value.Fuel.dumpMain2;
+		Value.Fuel.SchematicDump.tank2TransFillLine = Value.Fuel.dumpMain2;
+		Value.Fuel.SchematicDump.xFeed2Line = Value.Fuel.dumpMain2;
+		Value.Fuel.SchematicDump.eng2Conn = (Value.Fuel.SchematicDump.eng2Line3 + Value.Fuel.SchematicDump.xFeed2Line) > 1;
+		
+		Value.Fuel.SchematicDump.tank2AftApuConn = (Value.Fuel.SchematicDump.tank2AftApuLine + Value.Fuel.SchematicDump.tank2AftApuLine2) > 1;
+		Value.Fuel.SchematicDump.tank2AftFwdConn = (Value.Fuel.SchematicDump.tank2AftApuLine + Value.Fuel.SchematicDump.eng2Line3 + Value.Fuel.Schematic.tank2FwdLine) > 1;
+		
+		Value.Fuel.SchematicDump.tank3AftLine2 = Value.Fuel.dumpMain3 and Value.Fuel.Schematic.tank3AftLine;
+		Value.Fuel.SchematicDump.eng3Line2 = Value.Fuel.dumpMain3;
+		Value.Fuel.SchematicDump.tank3TransFillLine = Value.Fuel.dumpMain3;
+		Value.Fuel.SchematicDump.xFeed3Line = Value.Fuel.dumpMain3;
+		Value.Fuel.SchematicDump.eng3Conn = (Value.Fuel.SchematicDump.eng3Line2 + Value.Fuel.SchematicDump.xFeed3Line) > 1;
+		
+		Value.Fuel.SchematicDump.tank1TransConn = (Value.Fuel.Schematic.tank1TransLine + Value.Fuel.SchematicDump.tank1TransFillLine + Value.Fuel.SchematicDump.manifoldAuxLine) > 1;
+		Value.Fuel.SchematicDump.tank2TransConn = (Value.Fuel.Schematic.tank2TransLine + Value.Fuel.SchematicDump.tank2TransFillLine + Value.Fuel.SchematicDump.manifoldAuxLine5) > 1;
+		Value.Fuel.SchematicDump.tank3TransConn = (Value.Fuel.Schematic.tank3TransLine + Value.Fuel.SchematicDump.tank3TransFillLine + Value.Fuel.SchematicDump.manifoldAuxLine6) > 1;
+		
+		Value.Fuel.SchematicDump.afiValveLine = Value.Fuel.dumpAfi;
+		Value.Fuel.SchematicDump.manifoldAuxLine = Value.Fuel.dumpMain1 or Value.Fuel.dumpTrans1;
+		Value.Fuel.SchematicDump.manifoldAuxLine2 = Value.Fuel.dumpMain2 or Value.Fuel.dumpMain3 or Value.Fuel.dumpTrans2 or Value.Fuel.dumpTrans3 or Value.Fuel.dumpUpperL or Value.Fuel.dumpUpperR or Value.Fuel.dumpAfi;
+		Value.Fuel.SchematicDump.manifoldAuxLine3 = Value.Fuel.dumpMain2 or Value.Fuel.dumpMain3 or Value.Fuel.dumpTrans2 or Value.Fuel.dumpTrans3 or Value.Fuel.dumpUpperR or Value.Fuel.dumpAfi;
+		Value.Fuel.SchematicDump.manifoldAuxLine4 = Value.Fuel.dumpMain2 or Value.Fuel.dumpMain3 or Value.Fuel.dumpTrans2 or Value.Fuel.dumpTrans3 or Value.Fuel.dumpAfi;
+		Value.Fuel.SchematicDump.manifoldAuxLine5 = Value.Fuel.dumpMain2 or Value.Fuel.dumpTrans2;
+		Value.Fuel.SchematicDump.manifoldAuxLine6 = Value.Fuel.dumpMain3 or Value.Fuel.dumpTrans3;
+		Value.Fuel.SchematicDump.manifoldAuxLine7 = Value.Fuel.dumpAfi;
+		Value.Fuel.SchematicDump.manifoldAuxLine8 = Value.Fuel.dumpLowerL or Value.Fuel.dumpLowerR;
+		Value.Fuel.SchematicDump.manifoldAuxLine9 = Value.Fuel.dumpLowerL;
+		Value.Fuel.SchematicDump.manifoldAuxLine10 = Value.Fuel.dumpTailL or Value.Fuel.dumpTailR;
+		Value.Fuel.SchematicDump.manifoldAuxLine11 = Value.Fuel.dumpTailR;
+		
+		Value.Fuel.SchematicDump.manifoldAuxConn = (Value.Fuel.SchematicDump.manifoldAuxLine + Value.Fuel.SchematicDump.manifoldAuxLine2 + Value.Fuel.SchematicDump.dumpLine) > 1;
+		Value.Fuel.SchematicDump.manifoldAuxConn2 = (Value.Fuel.SchematicDump.manifoldAuxLine2 + Value.Fuel.SchematicDump.manifoldAuxLine3 + Value.Fuel.Schematic.tankAuxUpperLLine) > 1;
+		Value.Fuel.SchematicDump.manifoldAuxConn3 = (Value.Fuel.SchematicDump.manifoldAuxLine3 + Value.Fuel.SchematicDump.manifoldAuxLine4 + Value.Fuel.Schematic.tankAuxUpperRLine) > 1;
+		Value.Fuel.SchematicDump.manifoldAuxConn4 = (Value.Fuel.SchematicDump.manifoldAuxLine4 + Value.Fuel.SchematicDump.manifoldAuxLine5 + Value.Fuel.SchematicDump.manifoldAuxLine6 + Value.Fuel.SchematicDump.afiValveLine) > 1;
+		Value.Fuel.SchematicDump.manifoldAuxConn5 = (Value.Fuel.SchematicDump.manifoldAuxLine7 + Value.Fuel.SchematicDump.manifoldAuxLine8 + Value.Fuel.SchematicDump.manifoldAuxLine10) > 1;
 		
 		# Schematic Lines Phase 2
 		if (Value.Fuel.Schematic.eng1Line) {
@@ -757,10 +835,15 @@ var CanvasFuel = {
 		} else {
 			me["Eng1_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.eng1Line2) {
+		if (Value.Fuel.Schematic.eng1Line2 or Value.Fuel.SchematicDump.eng1Line2) {
 			me["Eng1_line2"].setColor(0, 1, 0);
 		} else {
 			me["Eng1_line2"].setColor(1, 1, 1);
+		}
+		if (Value.Fuel.Schematic.eng1Conn or Value.Fuel.SchematicDump.eng1Conn) {
+			me["Eng1_conn"].setColor(0, 1, 0);
+		} else {
+			me["Eng1_conn"].setColor(1, 1, 1);
 		}
 		
 		if (Value.Fuel.Schematic.eng2Line) {
@@ -773,12 +856,12 @@ var CanvasFuel = {
 		} else {
 			me["Eng2_line2"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.eng2Line3) {
+		if (Value.Fuel.Schematic.eng2Line3 or Value.Fuel.SchematicDump.eng2Line3) {
 			me["Eng2_line3"].setColor(0, 1, 0);
 		} else {
 			me["Eng2_line3"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.eng2Conn) {
+		if (Value.Fuel.Schematic.eng2Conn or Value.Fuel.SchematicDump.eng2Conn) {
 			me["Eng2_conn"].setColor(0, 1, 0);
 		} else {
 			me["Eng2_conn"].setColor(1, 1, 1);
@@ -795,28 +878,33 @@ var CanvasFuel = {
 		} else {
 			me["Eng3_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.eng3Line2) {
+		if (Value.Fuel.Schematic.eng3Line2 or Value.Fuel.SchematicDump.eng3Line2) {
 			me["Eng3_line2"].setColor(0, 1, 0);
 		} else {
 			me["Eng3_line2"].setColor(1, 1, 1);
 		}
+		if (Value.Fuel.Schematic.eng3Conn or Value.Fuel.SchematicDump.eng3Conn) {
+			me["Eng3_conn"].setColor(0, 1, 0);
+		} else {
+			me["Eng3_conn"].setColor(1, 1, 1);
+		}
 		
-		if (Value.Fuel.Schematic.tank2AftApuLine) {
+		if (Value.Fuel.Schematic.tank2AftApuLine or Value.Fuel.SchematicDump.tank2AftApuLine) {
 			me["Tank2AftAPU_line"].setColor(0, 1, 0);
 		} else {
 			me["Tank2AftAPU_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank2AftApuLine2) {
+		if (Value.Fuel.Schematic.tank2AftApuLine2 or Value.Fuel.SchematicDump.tank2AftApuLine2) {
 			me["Tank2AftAPU_line2"].setColor(0, 1, 0);
 		} else {
 			me["Tank2AftAPU_line2"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank2AftApuConn) {
+		if (Value.Fuel.Schematic.tank2AftApuConn or Value.Fuel.SchematicDump.tank2AftApuConn) {
 			me["Tank2AftAPU_conn"].setColor(0, 1, 0);
 		} else {
 			me["Tank2AftAPU_conn"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank2AftFwdConn) {
+		if (Value.Fuel.Schematic.tank2AftFwdConn or Value.Fuel.SchematicDump.tank2AftFwdConn) {
 			me["Tank2AftFwd_conn"].setColor(0, 1, 0);
 		} else {
 			me["Tank2AftFwd_conn"].setColor(1, 1, 1);
@@ -827,7 +915,7 @@ var CanvasFuel = {
 		} else {
 			me["Tank1Aft_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank1AftLine2) {
+		if (Value.Fuel.Schematic.tank1AftLine2 or Value.Fuel.SchematicDump.tank1AftLine2) {
 			me["Tank1Aft_line2"].setColor(0, 1, 0);
 		} else {
 			me["Tank1Aft_line2"].setColor(1, 1, 1);
@@ -837,17 +925,17 @@ var CanvasFuel = {
 		} else {
 			me["Tank1Fwd_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.xFeed1Line) {
+		if (Value.Fuel.Schematic.xFeed1Line or Value.Fuel.SchematicDump.xFeed1Line) {
 			me["XFeed1_line"].setColor(0, 1, 0);
 		} else {
 			me["XFeed1_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank1TransFillLine) {
+		if (Value.Fuel.Schematic.tank1TransFillLine or Value.Fuel.SchematicDump.tank1TransFillLine) {
 			me["Tank1TransFill_line"].setColor(0, 1, 0);
 		} else {
 			me["Tank1TransFill_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank1TransConn) {
+		if (Value.Fuel.Schematic.tank1TransConn or Value.Fuel.SchematicDump.tank1TransConn) {
 			me["Tank1Trans_conn"].setColor(0, 1, 0);
 		} else {
 			me["Tank1Trans_conn"].setColor(1, 1, 1);
@@ -858,7 +946,7 @@ var CanvasFuel = {
 			me["Tank1Trans_line"].setColor(1, 1, 1);
 		}
 		
-		if (Value.Fuel.Schematic.tank2AftLine) {
+		if (Value.Fuel.Schematic.tank2AftLine or Value.Fuel.SchematicDump.tank2AftLine) {
 			me["Tank2Aft_line"].setColor(0, 1, 0);
 		} else {
 			me["Tank2Aft_line"].setColor(1, 1, 1);
@@ -873,12 +961,12 @@ var CanvasFuel = {
 		} else {
 			me["Tank2AftR_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank2AftRLine2) {
+		if (Value.Fuel.Schematic.tank2AftRLine2 or Value.Fuel.SchematicDump.tank2AftRLine2) {
 			me["Tank2AftR_line2"].setColor(0, 1, 0);
 		} else {
 			me["Tank2AftR_line2"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank2APULine) {
+		if (Value.Fuel.Schematic.tank2ApuLine) {
 			me["Tank2APU_line"].setColor(0, 1, 0);
 		} else {
 			me["Tank2APU_line"].setColor(1, 1, 1);
@@ -888,17 +976,17 @@ var CanvasFuel = {
 		} else {
 			me["Tank2Fwd_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.xFeed2Line) {
+		if (Value.Fuel.Schematic.xFeed2Line or Value.Fuel.SchematicDump.xFeed2Line) {
 			me["XFeed2_line"].setColor(0, 1, 0);
 		} else {
 			me["XFeed2_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank2TransFillLine) {
+		if (Value.Fuel.Schematic.tank2TransFillLine or Value.Fuel.SchematicDump.tank2TransFillLine) {
 			me["Tank2TransFill_line"].setColor(0, 1, 0);
 		} else {
 			me["Tank2TransFill_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank2TransConn) {
+		if (Value.Fuel.Schematic.tank2TransConn or Value.Fuel.SchematicDump.tank2TransConn) {
 			me["Tank2Trans_conn"].setColor(0, 1, 0);
 		} else {
 			me["Tank2Trans_conn"].setColor(1, 1, 1);
@@ -914,7 +1002,7 @@ var CanvasFuel = {
 		} else {
 			me["Tank3Aft_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank3AftLine2) {
+		if (Value.Fuel.Schematic.tank3AftLine2 or Value.Fuel.SchematicDump.tank3AftLine2) {
 			me["Tank3Aft_line2"].setColor(0, 1, 0);
 		} else {
 			me["Tank3Aft_line2"].setColor(1, 1, 1);
@@ -924,17 +1012,17 @@ var CanvasFuel = {
 		} else {
 			me["Tank3Fwd_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.xFeed3Line) {
+		if (Value.Fuel.Schematic.xFeed3Line or Value.Fuel.SchematicDump.xFeed3Line) {
 			me["XFeed3_line"].setColor(0, 1, 0);
 		} else {
 			me["XFeed3_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank3TransFillLine) {
+		if (Value.Fuel.Schematic.tank3TransFillLine or Value.Fuel.SchematicDump.tank3TransFillLine) {
 			me["Tank3TransFill_line"].setColor(0, 1, 0);
 		} else {
 			me["Tank3TransFill_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.tank3TransConn) {
+		if (Value.Fuel.Schematic.tank3TransConn or Value.Fuel.SchematicDump.tank3TransConn) {
 			me["Tank3Trans_conn"].setColor(0, 1, 0);
 		} else {
 			me["Tank3Trans_conn"].setColor(1, 1, 1);
@@ -945,57 +1033,57 @@ var CanvasFuel = {
 			me["Tank3Trans_line"].setColor(1, 1, 1);
 		}
 		
-		if (Value.Fuel.Schematic.manifoldAuxLine) {
+		if (Value.Fuel.Schematic.manifoldAuxLine or Value.Fuel.SchematicDump.manifoldAuxLine) {
 			me["ManifoldAux_line"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine2) {
+		if (Value.Fuel.Schematic.manifoldAuxLine2 or Value.Fuel.SchematicDump.manifoldAuxLine2) {
 			me["ManifoldAux_line2"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line2"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine3) {
+		if (Value.Fuel.Schematic.manifoldAuxLine3 or Value.Fuel.SchematicDump.manifoldAuxLine3) {
 			me["ManifoldAux_line3"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line3"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine4) {
+		if (Value.Fuel.Schematic.manifoldAuxLine4 or Value.Fuel.SchematicDump.manifoldAuxLine4) {
 			me["ManifoldAux_line4"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line4"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine5) {
+		if (Value.Fuel.Schematic.manifoldAuxLine5 or Value.Fuel.SchematicDump.manifoldAuxLine5) {
 			me["ManifoldAux_line5"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line5"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine6) {
+		if (Value.Fuel.Schematic.manifoldAuxLine6 or Value.Fuel.SchematicDump.manifoldAuxLine6) {
 			me["ManifoldAux_line6"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line6"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine7) {
+		if (Value.Fuel.Schematic.manifoldAuxLine7 or Value.Fuel.SchematicDump.manifoldAuxLine7) {
 			me["ManifoldAux_line7"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line7"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine8) {
+		if (Value.Fuel.Schematic.manifoldAuxLine8 or Value.Fuel.SchematicDump.manifoldAuxLine8) {
 			me["ManifoldAux_line8"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line8"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine9) {
+		if (Value.Fuel.Schematic.manifoldAuxLine9 or Value.Fuel.SchematicDump.manifoldAuxLine9) {
 			me["ManifoldAux_line9"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line9"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine10) {
+		if (Value.Fuel.Schematic.manifoldAuxLine10 or Value.Fuel.SchematicDump.manifoldAuxLine10) {
 			me["ManifoldAux_line10"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line10"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxLine11) {
+		if (Value.Fuel.Schematic.manifoldAuxLine11 or Value.Fuel.SchematicDump.manifoldAuxLine11) {
 			me["ManifoldAux_line11"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_line11"].setColor(1, 1, 1);
@@ -1006,33 +1094,33 @@ var CanvasFuel = {
 			me["ManifoldAux_line12"].setColor(1, 1, 1);
 		}
 		
-		if (Value.Fuel.Schematic.manifoldAuxConn) {
+		if (Value.Fuel.Schematic.manifoldAuxConn or Value.Fuel.SchematicDump.manifoldAuxConn) {
 			me["ManifoldAux_conn"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_conn"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxConn2) {
+		if (Value.Fuel.Schematic.manifoldAuxConn2 or Value.Fuel.SchematicDump.manifoldAuxConn2) {
 			me["ManifoldAux_conn2"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_conn2"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxConn3) {
+		if (Value.Fuel.Schematic.manifoldAuxConn3 or Value.Fuel.SchematicDump.manifoldAuxConn3) {
 			me["ManifoldAux_conn3"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_conn3"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxConn4) {
+		if (Value.Fuel.Schematic.manifoldAuxConn4 or Value.Fuel.SchematicDump.manifoldAuxConn4) {
 			me["ManifoldAux_conn4"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_conn4"].setColor(1, 1, 1);
 		}
-		if (Value.Fuel.Schematic.manifoldAuxConn5) {
+		if (Value.Fuel.Schematic.manifoldAuxConn5 or Value.Fuel.SchematicDump.manifoldAuxConn5) {
 			me["ManifoldAux_conn5"].setColor(0, 1, 0);
 		} else {
 			me["ManifoldAux_conn5"].setColor(1, 1, 1);
 		}
 		
-		if (Value.Fuel.Schematic.afiValveLine) {
+		if (Value.Fuel.Schematic.afiValveLine or Value.Fuel.SchematicDump.afiValveLine) {
 			me["AFIValve_line"].setColor(0, 1, 0);
 		} else {
 			me["AFIValve_line"].setColor(1, 1, 1);
@@ -1081,8 +1169,24 @@ var CanvasFuel = {
 			me["TankTailEng2_text"].setColor(1, 1, 1);
 		}
 		
+		if (Value.Fuel.SchematicDump.dumpLine) {
+			me["DumpManifold_line"].setColor(0, 1, 0);
+		} else {
+			me["DumpManifold_line"].setColor(1, 1, 1);
+		}
+		if (Value.Fuel.SchematicDump.dumpLine and Value.Fuel.dumpL) {
+			me["DumpL_line"].setColor(0, 1, 0);
+		} else {
+			me["DumpL_line"].setColor(1, 1, 1);
+		}
+		if (Value.Fuel.SchematicDump.dumpLine and Value.Fuel.dumpR) {
+			me["DumpR_line"].setColor(0, 1, 0);
+		} else {
+			me["DumpR_line"].setColor(1, 1, 1);
+		}
+		
 		# APU
-		if (!Value.Fuel.cutoff[3] or systems.APU.Controls.start.getBoolValue() or Value.Fuel.Schematic.tank2APULine or Value.Fuel.Schematic.apuLine) {
+		if (!Value.Fuel.cutoff[3] or systems.APU.Controls.start.getBoolValue() or Value.Fuel.Schematic.tank2ApuLine or Value.Fuel.Schematic.apuLine) {
 			me["APU"].show();
 			me["APU_line"].show();
 			me["Tank2APU_circle"].show();
@@ -1112,6 +1216,54 @@ var CanvasFuel = {
 			me["Tank2APU_line"].hide();
 			me["Tank2APU_imp"].hide();
 			me["Tank2APU_p"].hide();
+		}
+		
+		# Dump Valves
+		Value.Fuel.dumpLDisag = systems.FUEL.Lights.dumpLDisag.getBoolValue();
+		Value.Fuel.dumpRDisag = systems.FUEL.Lights.dumpRDisag.getBoolValue();
+		
+		if (Value.Fuel.dumpCmd or Value.Fuel.dumpLDisag or Value.Fuel.dumpRDisag or Value.Fuel.SchematicDump.dumpLine) {
+			me["Dump"].show();
+			
+			if (Value.Fuel.dumpCmd) {
+				me["DumpL"].setRotation(90 * D2R);
+				me["DumpR"].setRotation(90 * D2R);
+				
+				if (Value.Fuel.dumpLDisag) {
+					me["DumpL"].setColor(0.9412, 0.7255, 0);
+					me["DumpL_disag"].show();
+				} else {
+					me["DumpL"].setColor(0, 1, 0);
+					me["DumpL_disag"].hide();
+				}
+				if (Value.Fuel.dumpRDisag) {
+					me["DumpR"].setColor(0.9412, 0.7255, 0);
+					me["DumpR_disag"].show();
+				} else {
+					me["DumpR"].setColor(0, 1, 0);
+					me["DumpR_disag"].hide();
+				}
+			} else {
+				me["DumpL"].setRotation(0);
+				me["DumpR"].setRotation(0);
+				
+				if (Value.Fuel.dumpLDisag) {
+					me["DumpL"].setColor(0.9412, 0.7255, 0);
+					me["DumpL_disag"].show();
+				} else {
+					me["DumpL"].setColor(1, 1, 1);
+					me["DumpL_disag"].hide();
+				}
+				if (Value.Fuel.dumpRDisag) {
+					me["DumpR"].setColor(0.9412, 0.7255, 0);
+					me["DumpR_disag"].show();
+				} else {
+					me["DumpR"].setColor(1, 1, 1);
+					me["DumpR_disag"].hide();
+				}
+			}
+		} else {
+			me["Dump"].hide();
 		}
 		
 		# Fuel Temperature
@@ -1163,6 +1315,14 @@ var KeyListFuel = [
 	"CG_box",
 	"CG_error",
 	"Dump",
+	"DumpL",
+	"DumpL_disag",
+	"DumpL_line",
+	"DumpManifold_line",
+	"DumpR",
+	"DumpR_disag",
+	"DumpR_line",
+	"Eng1_conn",
 	"Eng1_line",
 	"Eng1_line2",
 	"Eng1Used",
@@ -1174,6 +1334,7 @@ var KeyListFuel = [
 	"Eng2TankTail_text",
 	"Eng2Used",
 	"Eng2Used_error",
+	"Eng3_conn",
 	"Eng3_line",
 	"Eng3_line2",
 	"Eng3Used",

@@ -1,5 +1,5 @@
 # McDonnell Douglas MD-11 MCDU
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var Init = {
 	new: func(n) {
@@ -785,7 +785,7 @@ var Init3 = {
 			
 			RFont: [FONT.small, FONT.small, FONT.small, FONT.small, FONT.large, FONT.large],
 			R1L: "DUMP TO GW",
-			R1: "---.-",
+			R1: "",
 			R2L: "DUMP TIME",
 			R2: "----",
 			R3L: "FUEL TYPE",
@@ -828,6 +828,12 @@ var Init3 = {
 	exit: func() {
 	},
 	loop: func() {
+		me.Display.R1 = sprintf("%5.1f", fms.flightData.dumpToLbs);
+		if (fms.flightData.dumpToLbsSet) {
+			me.Display.RFont[0] = FONT.large;
+		} else {
+			me.Display.RFont[0] = FONT.small;
+		}
 	},
 	arrowKey: func(d) {
 		unit[me.id].setMessage("NOT ALLOWED");
@@ -836,9 +842,29 @@ var Init3 = {
 		me.scratchpad = unit[me.id].scratchpad;
 		me.scratchpadState = unit[me.id].scratchpadState();
 		
-		#} else {
+		if (k == "r1") {
+			if (me.scratchpadState == 2) {
+				if (unit[me.id].stringLengthInRange(1, 4) and unit[me.id].stringDecimalLengthInRange(0, 1)) {
+					if (me.scratchpad >= 240 and me.scratchpad <= math.round(pts.Limits.MassAndBalance.maximumTakeoffMassLbs.getValue() / 1000, 0.1)) {
+						fms.flightData.dumpToLbs = me.scratchpad;
+						fms.flightData.dumpToLbsSet = 1;
+						unit[me.id].scratchpadClear();
+					} else {
+						unit[me.id].setMessage("ENTRY OUT OF RANGE");
+					}
+				} else {
+					unit[me.id].setMessage("FORMAT ERROR");
+				}
+			} else if (me.scratchpadState == 0) {
+				fms.flightData.dumpToLbs = math.round(pts.Limits.MassAndBalance.maximumLandingMassLbs.getValue() / 1000, 0.1);
+				fms.flightData.dumpToLbsSet = 0;
+				unit[me.id].scratchpadClear();
+			} else {
+				unit[me.id].setMessage("NOT ALLOWED");
+			}
+		} else {
 			unit[me.id].setMessage("NOT ALLOWED");
-		#}
+		}
 	},
 };
 

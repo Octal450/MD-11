@@ -1,5 +1,5 @@
 # McDonnell Douglas MD-11 SD
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var display = nil;
 var air = nil;
@@ -123,6 +123,25 @@ var Value = {
 	Fuel: {
 		afiValve: 0,
 		cutoff: [0, 0, 0, 0, 0],
+		dump: 0,
+		dumpAfi: 0,
+		dumpCmd: 0,
+		dumpL: 0,
+		dumpMain1: 0,
+		dumpMain2: 0,
+		dumpMain3: 0,
+		dumpR: 0,
+		dumpLDisag: 0,
+		dumpLowerL: 0,
+		dumpLowerR: 0,
+		dumpRDisag: 0,
+		dumpTailL: 0,
+		dumpTailR: 0,
+		dumpTrans1: 0,
+		dumpTrans2: 0,
+		dumpTrans3: 0,
+		dumpUpperL: 0,
+		dumpUpperR: 0,
 		fill1: 0,
 		fill2: 0,
 		fill3: 0,
@@ -173,7 +192,7 @@ var Value = {
 			tank2AftLLine: 0,
 			tank2AftRLine: 0,
 			tank2AftRLine2: 0,
-			tank2APULine: 0,
+			tank2ApuLine: 0,
 			tank2FwdLine: 0,
 			tank2TransConn: 0,
 			tank2TransLine: 0,
@@ -191,9 +210,50 @@ var Value = {
 			tankTailEng2Line: 0,
 			tankTailLLine: 0,
 			tankTailRLine: 0,
+			xFeed1: 0,
+			xFeed1Line: 0,
+			xFeed2: 0,
+			xFeed2Line: 0,
+			xFeed3: 0,
+			xFeed3Line: 0,
+		},
+		SchematicDump: {
+			afiValveLine: 0,
+			dumpLine: 0,
+			eng1Conn: 0,
+			eng1Line2: 0,
+			eng2Conn: 0,
+			eng2Line3: 0,
+			eng3Conn: 0,
+			eng3Line2: 0,
+			manifoldAuxLine: 0,
+			manifoldAuxLine2: 0,
+			manifoldAuxLine3: 0,
+			manifoldAuxLine4: 0,
+			manifoldAuxLine5: 0,
+			manifoldAuxLine6: 0,
+			manifoldAuxLine7: 0,
+			manifoldAuxLine8: 0,
+			manifoldAuxLine9: 0,
+			manifoldAuxLine10: 0,
+			manifoldAuxLine11: 0,
+			tank1AftLine2: 0,
+			tank1TransConn: 0,
+			tank1TransFillLine: 0,
+			tank2AftApuConn: 0,
+			tank2AftApuLine: 0,
+			tank2AftApuLine2: 0,
+			tank2AftFwdConn: 0,
+			tank2AftLine: 0,
+			tank2AftRLine2: 0,
+			tank2TransConn: 0,
+			tank2TransFillLine: 0,
+			tank3AftLine2: 0,
+			tank3TransConn: 0,
+			tank3TransFillLine: 0,
 			xFeed1Line: 0,
 			xFeed2Line: 0,
-			xFeed3Line: 0,
+			xFeed3Line: 0
 		},
 		tank3Temp: 0,
 		tankTailTemp: 0,
@@ -286,7 +346,6 @@ var CanvasBase = {
 		elec.setup();
 		engDials.setup();
 		engTapes.setup();
-		fuel.setup();
 	},
 	hidePages: func(p = "") {
 		if (p != "AIR") air.page.hide();
