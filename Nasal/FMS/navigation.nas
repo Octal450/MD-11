@@ -1,5 +1,5 @@
 # McDonnell Douglas MD-11 FMS
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 var Gps = {
 	bearingTrueDeg: props.globals.getNode("/instrumentation/gps/wp/wp[1]/bearing-true-deg"),

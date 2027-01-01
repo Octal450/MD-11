@@ -1,6 +1,6 @@
 # Custom Delegates
 # Disables unwanted Route Manager/GPS behavior
-# Copyright (c) 2026 Josh Davidson (Octal450)
+# Copyright (c) 2027 Josh Davidson (Octal450)
 
 setprop("/autopilot/route-manager/disable-fms", 1);
 
