@@ -7328,24 +7328,10 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<and>
-						<greater-than-equals>
-							<property>systems/electrical/bus/dc-bat</property>
-							<value>24</value>
-						</greater-than-equals>
-						<property>controls/fuel/covers/dump</property>
-					</and>
+					<property>controls/fuel/covers/dump</property>
 				</condition>
 				<command>property-toggle</command>
 				<property>controls/fuel/dump</property>
-			</binding>
-			<binding>
-				<condition>
-					<property>controls/fuel/covers/dump</property>
-				</condition>
-				<command>property-assign</command>
-				<property>controls/cockpit/overhead/dump</property>
-				<value>1</value>
 			</binding>
 			<binding>
 				<condition>
@@ -7355,11 +7341,6 @@
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
-				<binding>
-					<command>property-assign</command>
-					<property>controls/cockpit/overhead/dump</property>
-					<value>0</value>
-				</binding>
 				<binding>
 					<command>property-assign</command>
 					<property>controls/fuel/covers/dump</property>
@@ -7372,7 +7353,7 @@
 		<type>translate</type>
 		<object-name>Dump</object-name>
 		<object-name>Dump.on</object-name>
-		<property>controls/cockpit/overhead/dump</property>
+		<property>controls/fuel/dump</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x>1</x>
@@ -7438,24 +7419,10 @@
 			<repeatable>false</repeatable>
 			<binding>
 				<condition>
-					<and>
-						<greater-than-equals>
-							<property>systems/electrical/bus/dc-bat</property>
-							<value>24</value>
-						</greater-than-equals>
-						<property>controls/fuel/covers/dump-emer-stop</property>
-					</and>
+					<property>controls/fuel/covers/dump-emer-stop</property>
 				</condition>
 				<command>property-toggle</command>
 				<property>controls/fuel/dump-emer-stop</property>
-			</binding>
-			<binding>
-				<condition>
-					<property>controls/fuel/covers/dump-emer-stop</property>
-				</condition>
-				<command>property-assign</command>
-				<property>controls/cockpit/overhead/dump-emer-stop</property>
-				<value>1</value>
 			</binding>
 			<binding>
 				<condition>
@@ -7465,11 +7432,6 @@
 				<script>core.Sound.btn2();</script>
 			</binding>
 			<mod-up>
-				<binding>
-					<command>property-assign</command>
-					<property>controls/cockpit/overhead/dump-emer-stop</property>
-					<value>0</value>
-				</binding>
 				<binding>
 					<command>property-assign</command>
 					<property>controls/fuel/covers/dump-emer-stop</property>
@@ -7482,7 +7444,7 @@
 		<type>translate</type>
 		<object-name>DumpEmerStop</object-name>
 		<object-name>DumpEmerStop.stop</object-name>
-		<property>controls/cockpit/overhead/dump-emer-stop</property>
+		<property>controls/fuel/dump-emer-stop</property>
 		<factor>-0.001</factor>
 		<axis>
 			<x>1</x>

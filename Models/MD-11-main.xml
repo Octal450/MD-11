@@ -24,14 +24,11 @@
 		</offsets>
 	</model>
 	
-	<!--model>
+	<model>
 		<path>Aircraft/MD-11/Models/Effects/fuel-dump.xml</path>
-		<name>fueldump.l</name>  
+		<name>fueldumpl</name>  
 		<condition>
-			<equals>
-				<property>controls/fuel/dump-valve</property>
-				<value>1</value>
-			</equals>
+			<property>sim/multiplay/generic/bool[2]</property>
 		</condition>   
 		<offsets>
 			<x-m>11.9442</x-m>
@@ -41,19 +38,16 @@
 	</model>
 	<model>
 		<path>Aircraft/MD-11/Models/Effects/fuel-dump.xml</path>
-		<name>fueldump.r</name>  
+		<name>fueldumpr</name>  
 		<condition>
-			<equals>
-				<property>controls/fuel/dump-valve</property>
-				<value>1</value>
-			</equals>
+			<property>sim/multiplay/generic/bool[3]</property>
 		</condition>   
 		<offsets>
 			<x-m>11.9442</x-m>
 			<y-m>17.8918</y-m>
 			<z-m>5.6946</z-m>
 		</offsets>
-	</model-->
+	</model>
 	
 	<model>
 		<path>Aircraft/MD-11/Models/Effects/contrail-eng1.xml</path>
@@ -1327,7 +1321,7 @@
 		<object-name>flap.10.part2</object-name>
 		<object-name>wing.antennas.left</object-name>
 		<object-name>AileronL2</object-name>
-		<object-name>fueldump.l</object-name>
+		<object-name>fueldumpl</object-name>
 		<object-name>NavLightLFwd</object-name>
 		<object-name>NavLightLCompositor</object-name>
 		<object-name>NavLightLAft</object-name>
@@ -1359,7 +1353,7 @@
 		<object-name>wing.antennas.left</object-name>
 		<object-name>AileronL2</object-name>
 		<object-name>wing.1.part3</object-name>
-		<object-name>fueldump.l</object-name>
+		<object-name>fueldumpl</object-name>
 		<object-name>NavLightLFwd</object-name>
 		<object-name>NavLightLCompositor</object-name>
 		<object-name>NavLightLAft</object-name>
@@ -1405,7 +1399,7 @@
 		<object-name>flap.14.part2</object-name>
 		<object-name>wing.antennas.right</object-name>
 		<object-name>AileronR2</object-name>
-		<object-name>fueldump.r</object-name>
+		<object-name>fueldumpr</object-name>
 		<object-name>NavLightRFwd</object-name>
 		<object-name>NavLightRCompositor</object-name>
 		<object-name>NavLightRAft</object-name>
@@ -1437,7 +1431,7 @@
 		<object-name>wing.antennas.right</object-name>
 		<object-name>AileronR2</object-name>
 		<object-name>wing.2.part3</object-name>
-		<object-name>fueldump.r</object-name>
+		<object-name>fueldumpr</object-name>
 		<object-name>NavLightRFwd</object-name>
 		<object-name>NavLightRCompositor</object-name>
 		<object-name>NavLightRAft</object-name>

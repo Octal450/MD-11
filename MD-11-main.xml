@@ -280,6 +280,8 @@
 			<generic n="0">
 				<bool n="0" alias="/services/chocks/enable"/>
 				<bool n="1" alias="/options/drogues-shown"/>
+				<bool n="2" alias="/systems/fuel/effects/dump-l"/>
+				<bool n="3" alias="/systems/fuel/effects/dump-r"/>
 				<float n="0" alias="/gear/gear[0]/rollspeed-ms"/>
 				<float n="1" alias="/gear/gear[1]/rollspeed-ms"/>
 				<float n="2" alias="/gear/gear[2]/rollspeed-ms"/>
