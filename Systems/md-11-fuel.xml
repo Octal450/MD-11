@@ -10,12 +10,21 @@
 	<property value="0">/systems/fuel/cg-control/cg-percent-mac</property>
 	<property value="0">/systems/fuel/cg-control/lsas-channels-active</property>
 	
-	<channel name="FSC General" execrate="8">
+	<channel name="FSC Fuel Dumping" execrate="8">
 		
-		<switch name="/systems/fuel/system">
-			<default value="/controls/fuel/system"/>
-			<test value="0">
-				/systems/failures/fuel/system eq 1
+		<summer name="/systems/fuel/fsc/dump-gw-error">
+			<input>/systems/fms/flight-data/gw-lbs</input>
+			<input>-/systems/fms/flight-data/dump-to-lbs</input>
+		</summer>
+		
+		<switch name="/systems/fuel/fsc/dump-mode">
+			<default value="/systems/fuel/fsc/dump-mode"/>
+			<test logic="AND" value="1"> <!-- To FMS selected GW -->
+				/controls/fuel/dump eq 0
+				/systems/fuel/fsc/dump-gw-error ge 0.05
+			</test>
+			<test value="0"> <!-- To dump low limit -->
+				/controls/fuel/dump eq 0
 			</test>
 		</switch>
 		
@@ -24,7 +33,11 @@
 			<test logic="AND" value="1">
 				/controls/fuel/dump eq 1
 				/controls/fuel/dump-emer-stop eq 0
-				/consumables/fuel/total-fuel-actual gt 35000
+				/consumables/fuel/total-fuel-actual ge 35025
+				<test logic="OR">
+					/systems/fuel/fsc/dump-mode eq 0
+					/systems/fuel/fsc/dump-gw-error ge 0.05
+				</test>
 			</test>
 		</switch>
 		
@@ -45,6 +58,17 @@
 			<default value="0"/>
 			<test value="1">
 				/systems/fuel/fsc/dump-cmd-timer gt 0
+			</test>
+		</switch>
+	
+	</channel>
+	
+	<channel name="FSC General" execrate="8">
+		
+		<switch name="/systems/fuel/system">
+			<default value="/controls/fuel/system"/>
+			<test value="0">
+				/systems/failures/fuel/system eq 1
 			</test>
 		</switch>
 		

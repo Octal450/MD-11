@@ -237,6 +237,7 @@ var EditFlightData = {
 		FlightDataOut.canCalcVspeeds.setBoolValue(flightData.canCalcVspeeds);
 		FlightDataOut.costIndex.setValue(flightData.costIndex);
 		FlightDataOut.cruiseFl.setValue(flightData.cruiseFl);
+		FlightDataOut.dumpToLbs.setValue(flightData.dumpToLbs);
 		FlightDataOut.flexActive.setBoolValue(flightData.flexActive);
 		FlightDataOut.flexTemp.setValue(flightData.flexTemp);
 		FlightDataOut.gwLbs.setValue(flightData.gwLbs);
