@@ -2855,12 +2855,24 @@
 			<test logic="AND" value="18">
 				/systems/fuel/fsc/dump-cmd/tank-1 eq 1
 				propulsion/tank[1]/contents-lbs gt 10
+				/systems/fuel/dump-l-valve eq 1
+				/systems/fuel/dump-r-valve eq 1
+			</test>
+			<test logic="AND" value="9">
+				/systems/fuel/fsc/dump-cmd/tank-1 eq 1
+				propulsion/tank[1]/contents-lbs gt 10
 			</test>
 		</switch>
 		
 		<switch name="/systems/fuel/internal/tank-2-dump">
 			<default value="0"/>
 			<test logic="AND" value="18">
+				/systems/fuel/fsc/dump-cmd/tank-2 eq 1
+				propulsion/tank[2]/contents-lbs gt 10
+				/systems/fuel/dump-l-valve eq 1
+				/systems/fuel/dump-r-valve eq 1
+			</test>
+			<test logic="AND" value="9">
 				/systems/fuel/fsc/dump-cmd/tank-2 eq 1
 				propulsion/tank[2]/contents-lbs gt 10
 			</test>
@@ -2871,12 +2883,24 @@
 			<test logic="AND" value="18">
 				/systems/fuel/fsc/dump-cmd/tank-3 eq 1
 				propulsion/tank[3]/contents-lbs gt 10
+				/systems/fuel/dump-l-valve eq 1
+				/systems/fuel/dump-r-valve eq 1
+			</test>
+			<test logic="AND" value="9">
+				/systems/fuel/fsc/dump-cmd/tank-3 eq 1
+				propulsion/tank[3]/contents-lbs gt 10
 			</test>
 		</switch>
 		
 		<switch name="/systems/fuel/internal/aux-tank-upper-dump">
 			<default value="0"/>
 			<test logic="AND" value="18">
+				/systems/fuel/fsc/dump-cmd/upper-aux-tank eq 1
+				propulsion/tank[5]/contents-lbs gt 10
+				/systems/fuel/dump-l-valve eq 1
+				/systems/fuel/dump-r-valve eq 1
+			</test>
+			<test logic="AND" value="9">
 				/systems/fuel/fsc/dump-cmd/upper-aux-tank eq 1
 				propulsion/tank[5]/contents-lbs gt 10
 			</test>
@@ -2887,12 +2911,24 @@
 			<test logic="AND" value="18">
 				/systems/fuel/fsc/dump-cmd/lower-aux-tank eq 1
 				propulsion/tank[6]/contents-lbs gt 10
+				/systems/fuel/dump-l-valve eq 1
+				/systems/fuel/dump-r-valve eq 1
+			</test>
+			<test logic="AND" value="9">
+				/systems/fuel/fsc/dump-cmd/lower-aux-tank eq 1
+				propulsion/tank[6]/contents-lbs gt 10
 			</test>
 		</switch>
 		
 		<switch name="/systems/fuel/internal/tail-tank-dump">
 			<default value="0"/>
 			<test logic="AND" value="18">
+				/systems/fuel/fsc/dump-cmd/tail-tank eq 1
+				propulsion/tank[7]/contents-lbs gt 10
+				/systems/fuel/dump-l-valve eq 1
+				/systems/fuel/dump-r-valve eq 1
+			</test>
+			<test logic="AND" value="9">
 				/systems/fuel/fsc/dump-cmd/tail-tank eq 1
 				propulsion/tank[7]/contents-lbs gt 10
 			</test>
@@ -3483,6 +3519,35 @@
 				</product>
 			</function>
 		</fcs_function>
+	
+	</channel>
+	
+	<channel name="Fuel Dump Effects">
+		
+		<summer name="/systems/fuel/effects/dump-sum">
+			<input>/systems/fuel/internal/tank-1-dump</input>
+			<input>/systems/fuel/internal/tank-2-dump</input>
+			<input>/systems/fuel/internal/tank-3-dump</input>
+			<input>/systems/fuel/internal/aux-tank-upper-dump</input>
+			<input>/systems/fuel/internal/aux-tank-lower-dump</input>
+			<input>/systems/fuel/internal/tail-tank-dump</input>
+		</summer>
+		
+		<switch name="/systems/fuel/effects/dump-l">
+			<default value="0"/>
+			<test logic="AND" value="1">
+				/systems/fuel/effects/dump-sum gt 0
+				/systems/fuel/dump-l-valve eq 1
+			</test>
+		</switch>
+		
+		<switch name="/systems/fuel/effects/dump-r">
+			<default value="0"/>
+			<test logic="AND" value="1">
+				/systems/fuel/effects/dump-sum gt 0
+				/systems/fuel/dump-r-valve eq 1
+			</test>
+		</switch>
 	
 	</channel>
 
